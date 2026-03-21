@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <meta charset="UTF-8">
+    <title>Idaho: Interactive Dashboard | Interactive USA Map</title>
+    <meta name='keywords' content='Idaho, US states, interactive map, dashboard, statistics, education'>
+    <link rel='canonical' href='https://interactiveusmap.info/states/idaho.html'>
+
+    <!-- Open Graph / Facebook -->
+    <meta property='og:type' content='website'>
+    <meta property='og:url' content='https://interactiveusmap.info/states/idaho.html'>
+    <meta property='og:title' content='Idaho: Interactive Dashboard | Interactive USA Map'>
+    <meta property='og:description'
+        content='Idaho State Dashboard: Overview, history, landmarks, and fun facts for students.'>
+    <meta property='og:image' content='https://interactiveusmap.info/Maps/Idaho.svg'>
+
+    <!-- Twitter -->
+    <meta property='twitter:card' content='summary_large_image'>
+    <meta property='twitter:url' content='https://interactiveusmap.info/states/idaho.html'>
+    <meta property='twitter:title' content='Idaho: Interactive Dashboard | Interactive USA Map'>
+    <meta property='twitter:description'
+        content='Idaho State Dashboard: Overview, history, landmarks, and fun facts for students.'>
+    <meta property='twitter:image' content='https://interactiveusmap.info/Maps/Idaho.svg'>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Idaho State Dashboard: Overview, history, landmarks, and fun facts for students.">
+
+    <link rel="stylesheet" href="../src/style.css">
+
+    <!-- GSAP for Entry Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6478771599019529"
+        crossorigin="anonymous"></script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "AdministrativeArea",
+        "name": "Idaho",
+        "description": "Idaho State Dashboard: Overview, history, landmarks, and fun facts for students.",
+        "url": "https://interactiveusmap.info/states/idaho.html",
+        "image": "https://interactiveusmap.info/Maps/Idaho.svg",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressRegion": "Idaho"
+        }
+    }
+    </script>
+    <style id="nav-inline-style">
+        .top-nav {
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity .22s ease, transform .22s ease
+        }
+
+        .top-nav[data-ready="true"] {
+            opacity: 1;
+            transform: none
+        }
+    </style>
+    <style>
+        /* EXPERIMENTAL TOOLTIP */
+        .premium-tooltip {
+            position: fixed;
+            pointer-events: none;
+            background: rgba(0, 51, 85, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 12px 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            color: #fff;
+            font-size: 0.9rem;
+            z-index: 10000;
+            opacity: 0;
+            transform: translateY(10px) scale(0.95);
+            visibility: hidden;
+        }
+
+        .tooltip-title {
+            font-weight: 800;
+            color: #72a4f2;
+            display: block;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+        }
+
+        .tooltip-content {
+            display: block;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        .stat-box[data-tooltip] {
+            cursor: help;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .stat-box[data-tooltip]:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What is the capital of Idaho?", "acceptedAnswer": {"@type": "Answer", "text": "The capital of Idaho is shown in the page header (Live Status area)."}},
+            {"@type": "Question", "name": "How many people live in Idaho?", "acceptedAnswer": {"@type": "Answer", "text": "Population and quick stats are available in the 'Quick Stats' section of this page."}},
+            {"@type": "Question", "name": "When was Idaho founded or admitted to the Union?", "acceptedAnswer": {"@type": "Answer", "text": "Founding and statehood details are provided in the 'Additional Information' and 'Quick Stats' sections on this page."}},
+            {"@type": "Question", "name": "What is Idaho known for?", "acceptedAnswer": {"@type": "Answer", "text": "This page outlines Idaho's notable features, landmarks and economic highlights in the overview and landmarks sections."}}
+        ]
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- Inject Navbar via JS -->
+    <script src="../src/main.js"></script>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="reveal-text">Idaho</h1>
+                <div class="subtitle reveal-text">The Gem State</div>
+            </div>
+
+            <img src="../Flags/Flag_of_Idaho.svg"
+                alt="State flag of Idaho featuring the state seal on a blue field with the words 'State of Idaho' on a red banner below"
+                aria-label="State flag of Idaho" class="flag-img reveal-text">
+
+            <div class="live-status reveal-text">
+                <div class="status-item">
+                    <span class="status-label">Time</span>
+                    <span class="status-value" id="time-display">--:-- --</span>
+                </div>
+                <!-- Capital City for Weather: Boise -->
+                <div class="status-item" style="border-left: 1px solid rgba(255,255,255,0.2); padding-left: 20px;">
+                    <span class="status-label">Boise</span>
+                    <span class="status-value" id="weather-display">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DASHBOARD GRID -->
+    <div class="dashboard-container">
+
+        <!-- LEFT COLUMN -->
+        <div class="grid-col-left">
+            <div class="bento-card">
+                <div class="card-title">Quick Stats</div>
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <span class="stat-num">1.9M</span>
+                        <span class="stat-label">Population</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">#38</span>
+                        <span class="stat-label">Rank</span>
+                    </div>
+                    <div class="stat-box" data-tooltip="true" data-tooltip-title="Statehood Details"
+                        data-tooltip-content="Joined: July 3, 1890<br>Order: 43rd State to join US">
+                        <span class="stat-num">1890</span>
+                        <span class="stat-label">Joined</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">83.6k</span>
+                        <span class="stat-label">Area (mi²)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Map</div>
+                <img class="map-img" src="../Maps/Idaho.svg"
+                    alt="Geographical map showing the unique layout of Idaho, bordering multiple Western states and British Columbia, Canada"
+                    aria-label="Map of the State of Idaho" role="img">
+                <p style="font-size: 0.9em; color: var(--text-muted); margin-top: 15px;">
+                </p>
+            </div>
+
+            <div class="bento-card" style="text-align: center;">
+                <div class="card-title">Seal and Motto</div>
+                <img class="seal-img" src="../Seals/Seal_of_Idaho.svg"
+                    alt="Official seal of Idaho featuring a miner and a woman representing liberty, Justice, and education, with a majestic mountain background"
+                    aria-label="Official Seal of the State of Idaho">
+                <div
+                    style="margin-top: 15px; font-weight: 600; font-style: italic; color: var(--primary); text-align: center;">
+                    "Esto Perpetua"</div>
+            </div>
+
+
+            <div class="bento-card">
+                <div class="card-title">Additional Information</div>
+                <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 5px;">
+                    <div>
+                        <span
+                            style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #5f5d5d;">Abbreviation</span>
+                        <span style="font-size: 1.2rem; font-weight: 600; color: var(--text-dark);">ID</span>
+                    </div>
+                    <div>
+                        <span
+                            style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #5f5d5d;">Motto
+                            Origin</span>
+                        <p style="margin: 2px 0 0; font-size: 0.9rem; color: var(--text-dark);">
+                            Latin for "It is perpetual" or "Let it be perpetual."
+                        </p>
+                        <p style="margin: 5px 0 0; font-size: 0.85rem; color: #454444; font-style: italic;">
+                            Adopted 1891/1890.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card animate-on-scroll">
+                <div class="card-title">Population Growth</div>
+                <canvas id="growthChart" style="max-height: 200px;"></canvas>
+            </div>
+        </div>
+
+        <!-- CENTER COLUMN -->
+        <div class="grid-col-center">
+            <!-- OVERVIEW -->
+            <div class="bento-card">
+                <div class="card-title">Overview</div>
+                <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">
+                    Idaho, the "Gem State," is a magnificent Western frontier defined by its rugged mountain wilderness,
+                    crystalline rivers, and soaring canyons. Famed for its vast public lands and world-class outdoor
+                    recreation, it is a leading center for specialized agriculture, timber production, and a rapidly
+                    booming technology sector.
+                </p>
+            </div>
+
+            <!-- HISTORICAL SIGNIFICANCE -->
+            <div class="bento-card">
+                <div class="card-title">Historical Significance</div>
+                <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">
+                    Idaho officially joined the Union on July 3, 1890, as the 43rd state. Its history is a narrative of
+                    explorers, t? Native American heritage and the Lewis and Clark expedition to the transformative
+                    1860s gold and silver rushes that established it as a pivotal region for mining and expansion in the
+                    American West.
+                </p>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Top Cities & Hubs</div>
+
+                <div class="city-item">
+                    <div class="city-rank">1</div>
+                    <div class="city-info">
+                        <h3>Boise</h3>
+                        <span class="pop">Population: ~235,000</span>
+                        <p>The state capital and a booming metropolitan center, consistently ranked as one of the best
+                            places to live due to its vibrant downtown, proximity to mountain trails, and thriving tech
+                            economy.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">2</div>
+                    <div class="city-info">
+                        <h3>Meridian</h3>
+                        <span class="pop">Population: ~130,000</span>
+                        <p>Currently the fastest-growing city in the state, this dynamic suburban hub is a major center
+                            for commerce and family living, located centrally within the booming Treasure Valley region.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">3</div>
+                    <div class="city-info">
+                        <h3>Nampa</h3>
+                        <span class="pop">Population: ~110,000</span>
+                        <p>The second-largest city in the Treasure Valley, known for its deep agricultural roots,
+                            diverse industrial base, and its status as a significant regional center for transportation
+                            and health services.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">4</div>
+                    <div class="city-info">
+                        <h3>Idaho Falls</h3>
+                        <span class="pop">Population: ~66,000</span>
+                        <p>A vital hub for eastern Idaho and the gateway to Yellowstone National Park, hosting a massive
+                            research community tied to the nearby Idaho National Laboratory nuclear research facility.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">5</div>
+                    <div class="city-info">
+                        <h3>Caldwell</h3>
+                        <span class="pop">Population: ~65,000</span>
+                        <p>Celebrated for its historic downtown and thriving wine industry, this city serves as a key
+                            agricultural and educational anchor for the southwestern portion of the state.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="grid-col-right">
+            <div class="bento-card">
+                <div class="card-title">Neighbors</div>
+                <div class="tags">
+                    <a href="./washington.html" class="tag tag-state">Washington</a>
+                    <a href="./oregon.html" class="tag tag-state">Oregon</a>
+                    <a href="./montana.html" class="tag tag-state">Montana</a>
+                    <a href="./wyoming.html" class="tag tag-state">Wyoming</a>
+                    <a href="./utah.html" class="tag tag-state">Utah</a>
+                    <a href="./nevada.html" class="tag tag-state">Nevada</a>
+                    <span class="tag tag-country">Canada</span>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.95rem; color: var(--text-dark);"><strong>Region:</strong> <a
+                        href="../us_regions.html#west-map" class="tag tag-region">West</a></p>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Key Landmarks & Economy</div>
+                <div style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Hells Canyon:</strong> The deepest river gorge in North
+                    America, carved by the Snake River and offering spectacular views and world-class whitewater
+                    rafting.
+                </div>
+                <div style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Shoshone Falls:</strong> Known as the "Niagara of the West,"
+                    these massive falls on the Snake River are actually significantly taller than the world-famous
+                    Niagara Falls.
+                </div>
+                <div style="font-size: 0.9rem; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Semiconductor Hub:</strong> Idaho is a massive center for
+                    memory chip manufacturing, hosting global headquarters and major research facilities for firms like
+                    Micron.
+                </div>
+            </div>
+
+            <!-- DID YOU KNOW? -->
+            <div class="bento-card">
+                <div class="card-title">Did You Know?</div>
+                <ul style="padding-left: 20px; color: var(--text-dark); font-size: 0.9rem; line-height: 1.6;">
+                    <li style="margin-bottom: 12px;">Idaho is famous for its <strong>potatoes</strong>, producing nearly
+                        one-third of all potatoes grown in the United States every year.</li>
+                    <li style="margin-bottom: 12px;">The state is so mountainous that it contains more than **100
+                        different mountain ranges**, including the majestic Sawtooth and Bitterroot mountains.</li>
+                    <li>Idaho's <strong>Star Garnet</strong> is so rare that it is found in significant quantities only
+                        in two places in the world: Idaho and the country of India.</li>
+                </ul>
+            </div>
+
+            <div class="bento-card animate-on-scroll">
+                <div class="card-title">Demographics</div>
+                <canvas id="demoChart" style="max-height: 200px;"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+
+    <script id="state-data">
+        window.stateConfig = {
+            timezone: "America/Boise",
+            weatherQuery: "Boise,ID,US",
+            charts: {
+                growthChart: {
+                    type: 'line',
+                    data: {
+                        labels: ['1980', '1990', '2000', '2010', '2020'],
+                        datasets: [{
+                            label: 'Population (Millions)',
+                            data: [0.94, 1.01, 1.29, 1.57, 1.84],
+                            borderColor: '#1976D2',
+                            backgroundColor: 'rgba(25, 118, 210, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: { responsive: true, plugins: { legend: { display: false } } }
+                },
+                demoChart: {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['White', 'Hispanic', 'Asian', 'Black', 'Other'],
+                        datasets: [{
+                            data: [78.9, 13.5, 1.6, 0.9, 5.1],
+                            backgroundColor: ['#FFD54F', '#BA68C8', '#64B5F6', '#FC8865', '#81C784'],
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { position: 'right', labels: { boxWidth: 10 } } }
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    
+
+    <!-- TOOLTIP LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tooltip = document.createElement('div');
+            tooltip.className = 'premium-tooltip';
+            tooltip.innerHTML = '<span class="tooltip-title"></span><span class="tooltip-content"></span>';
+            document.body.appendChild(tooltip);
+
+            const tooltipTrigger = document.querySelector('.stat-box[data-tooltip]');
+
+            tooltipTrigger.addEventListener('mouseenter', (e) => {
+                const title = tooltipTrigger.getAttribute('data-tooltip-title');
+                const content = tooltipTrigger.getAttribute('data-tooltip-content');
+                tooltip.querySelector('.tooltip-title').innerText = title;
+                tooltip.querySelector('.tooltip-content').innerHTML = content;
+
+                tooltip.style.visibility = 'visible';
+                gsap.to(tooltip, {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    duration: 0.4,
+                    ease: "back.out(1.7)"
+                });
+            });
+
+            tooltipTrigger.addEventListener('mousemove', (e) => {
+                gsap.to(tooltip, {
+                    x: e.clientX + 20,
+                    y: e.clientY - 20,
+                    duration: 0.2,
+                    ease: "power1.out"
+                });
+            });
+
+            tooltipTrigger.addEventListener('mouseleave', () => {
+                gsap.to(tooltip, {
+                    opacity: 0,
+                    y: 10,
+                    scale: 0.95,
+                    duration: 0.3,
+                    ease: "power2.in",
+                    onComplete: () => {
+                        tooltip.style.visibility = 'hidden';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
+

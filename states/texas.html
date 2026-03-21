@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <meta charset="UTF-8">
+    <title>Texas: Mobile Nav Test | Interactive USA Map</title>
+    <meta name='keywords' content='Texas, US states, interactive map, dashboard, statistics, education'>
+    <link rel='canonical' href='https://interactiveusmap.info/states/texas.html'>
+
+    <!-- Open Graph / Facebook -->
+    <meta property='og:type' content='website'>
+    <meta property='og:url' content='https://interactiveusmap.info/states/texas.html'>
+    <meta property='og:title' content='Texas: Interactive Dashboard | Interactive USA Map'>
+    <meta property='og:description'
+        content='Texas State Dashboard: Overview, history, landmarks, and fun facts for students.'>
+    <meta property='og:image' content='https://interactiveusmap.info/Maps/Texas.svg'>
+
+    <!-- Twitter -->
+    <meta property='twitter:card' content='summary_large_image'>
+    <meta property='twitter:url' content='https://interactiveusmap.info/states/texas.html'>
+    <meta property='twitter:title' content='Texas: Interactive Dashboard | Interactive USA Map'>
+    <meta property='twitter:description'
+        content='Texas State Dashboard: Overview, history, landmarks, and fun facts for students.'>
+    <meta property='twitter:image' content='https://interactiveusmap.info/Maps/Texas.svg'>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Texas State Dashboard: Overview, history, landmarks, and fun facts for students.">
+
+    <link rel="stylesheet" href="../src/style.css">
+
+    <!-- GSAP for Entry Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6478771599019529"
+        crossorigin="anonymous"></script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "AdministrativeArea",
+        "name": "Texas",
+        "description": "Texas State Dashboard: Overview, history, landmarks, and fun facts for students.",
+        "url": "https://interactiveusmap.info/states/texas.html",
+        "image": "https://interactiveusmap.info/Maps/Texas.svg",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressRegion": "Texas"
+        }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the capital of Texas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The capital of Texas is Austin, which is known for its vibrant music scene and technology hub."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Texas's nickname?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Texas's nickname is 'The Lone Star State,' symbolizing its former status as an independent republic and its struggle for independence from Mexico."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the population of Texas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "According to current data, Texas has a population of over 30 million people, making it the second-most populous state in the United States."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When did Texas officially join the Union?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Texas was admitted to the Union on December 29, 1845, as the 28th state."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Texas famous for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Texas is globally famous for its massive oil industry, NASA's Johnson Space Center, its distinctive cowboy culture, and its historic landmarks like the Alamo."
+          }
+        }
+      ]
+    }
+    </script>
+    <style id="nav-inline-style">
+        .top-nav {
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity .22s ease, transform .22s ease
+        }
+
+        .top-nav[data-ready="true"] {
+            opacity: 1;
+            transform: none
+        }
+    </style>
+    <style>
+        /* EXPERIMENTAL TOOLTIP */
+        .premium-tooltip {
+            position: fixed;
+            pointer-events: none;
+            background: rgba(0, 51, 85, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 12px 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            color: #fff;
+            font-size: 0.9rem;
+            z-index: 10000;
+            opacity: 0;
+            transform: translateY(10px) scale(0.95);
+            visibility: hidden;
+        }
+
+        .tooltip-title {
+            font-weight: 800;
+            color: #72a4f2;
+            display: block;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+        }
+
+        .tooltip-content {
+            display: block;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        .stat-box[data-tooltip] {
+            cursor: help;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .stat-box[data-tooltip]:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+        }
+    </style>
+</head>
+
+<body>
+
+    <script src="../src/main.js"></script>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="reveal-text">Texas</h1>
+                <div class="subtitle reveal-text">The Lone Star State</div>
+            </div>
+
+            <img src="../Flags/Flag_of_Texas.svg"
+                alt="State flag of Texas featuring a vertical blue stripe with a single white star, and two horizontal stripes of white and red"
+                aria-label="State flag of Texas" class="flag-img reveal-text">
+
+            <div class="live-status reveal-text">
+                <div class="status-item">
+                    <span class="status-label">Time</span>
+                    <span class="status-value" id="time-display">--:-- --</span>
+                </div>
+                <!-- Capital City for Weather: Austin -->
+                <div class="status-item" style="border-left: 1px solid rgba(255,255,255,0.2); padding-left: 20px;">
+                    <span class="status-label">Austin</span>
+                    <span class="status-value" id="weather-display">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DASHBOARD GRID -->
+    <div class="dashboard-container">
+
+        <!-- LEFT COLUMN -->
+        <div class="grid-col-left">
+            <div class="bento-card">
+                <div class="card-title">Quick Stats</div>
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <span class="stat-num">30.0M</span>
+                        <span class="stat-label">Population</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">#2</span>
+                        <span class="stat-label">Rank</span>
+                    </div>
+                    <div class="stat-box" data-tooltip="true" data-tooltip-title="Statehood Details"
+                        data-tooltip-content="Joined: December 29, 1845<br>Order: 28th State to join US">
+                        <span class="stat-num">1845</span>
+                        <span class="stat-label">Joined</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">268.6k</span>
+                        <span class="stat-label">Area (mi²)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Map</div>
+                <img class="map-img" src="../Maps/Texas.svg"
+                    alt="Geographical map showing the massive outline of Texas, bordering the Gulf of Mexico and multiple states"
+                    aria-label="Map of the State of Texas" role="img">
+                <p style="font-size: 0.9em; color: var(--text-muted); margin-top: 15px;">
+                </p>
+            </div>
+
+            <div class="bento-card" style="text-align: center;">
+                <div class="card-title">Seal and Motto</div>
+                <img class="seal-img" src="../Seals/Seal_of_Texas.svg"
+                    alt="Official seal of Texas featuring a five-pointed star encircled by olive and live oak branches, representing peace and strength"
+                    aria-label="Official Seal of the State of Texas">
+                <div
+                    style="margin-top: 15px; font-weight: 600; font-style: italic; color: var(--primary); text-align: center;">
+                    "Friendship"</div>
+            </div>
+
+
+            <div class="bento-card">
+                <div class="card-title">Additional Information</div>
+                <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 5px;">
+                    <div>
+                        <span
+                            style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #5f5d5d;">Abbreviation</span>
+                        <span style="font-size: 1.2rem; font-weight: 600; color: var(--text-dark);">TX</span>
+                    </div>
+                    <div>
+                        <span
+                            style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #5f5d5d;">Motto
+                            Origin</span>
+                        <p style="margin: 2px 0 0; font-size: 0.9rem; color: var(--text-dark);">
+                            Derived from the Native American word "Tejas."
+                        </p>
+                        <p style="margin: 5px 0 0; font-size: 0.85rem; color: #454444; font-style: italic;">
+                            Adopted 1930.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card animate-on-scroll">
+                <div class="card-title">Population Growth</div>
+                <canvas id="growthChart" style="max-height: 200px;"></canvas>
+            </div>
+        </div>
+
+        <!-- CENTER COLUMN -->
+        <div class="grid-col-center">
+            <!-- OVERVIEW -->
+            <div class="bento-card">
+                <div class="card-title">Overview</div>
+                <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">
+                    Texas is the second-largest state in both land area and population. Located in the South Central
+                    U.S., it shares a vast international border with Mexico. Known for its "Lone Star" identity, Texas
+                    is a global leader in energy, aeronautics, and technology, while maintaining a rich cultural
+                    heritage rooted in cowboy tradition and independence.
+                </p>
+            </div>
+
+            <!-- HISTORICAL SIGNIFICANCE -->
+            <div class="bento-card">
+                <div class="card-title">Historical Significance</div>
+                <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">
+                    Texas officially joined the Union on December 29, 1845, as the 28th state. Its history is unique as
+                    it was an independent republic for nearly a decade after winning independence from Mexico in 1836.
+                    This legacy of the Texas Revolution, most famously noted by the Battle of the Alamo, deeply shapes
+                    the state's modern political and cultural landscape.
+                </p>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Top Cities & Hubs</div>
+
+                <div class="city-item">
+                    <div class="city-rank">1</div>
+                    <div class="city-info">
+                        <h3>Houston</h3>
+                        <span class="pop">Population: ~2.3M</span>
+                        <p>The largest city in Texas and a global center for the energy industry and space exploration,
+                            home to the NASA Johnson Space Center.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">2</div>
+                    <div class="city-info">
+                        <h3>San Antonio</h3>
+                        <span class="pop">Population: ~1.5M</span>
+                        <p>A city rich in Spanish colonial heritage and home to the Alamo, a historic mission that
+                            serves as a symbol of Texas independence.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">3</div>
+                    <div class="city-info">
+                        <h3>Dallas</h3>
+                        <span class="pop">Population: ~1.3M</span>
+                        <p>A major commercial and cultural hub, known for its prominence in banking, commerce,
+                            telecommunications, and high technology.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">4</div>
+                    <div class="city-info">
+                        <h3>Austin</h3>
+                        <span class="pop">Population: ~1.0M</span>
+                        <p>The state capital and the "Live Music Capital of the World," also a major emerging hub for
+                            technology and innovative startups.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">5</div>
+                    <div class="city-info">
+                        <h3>Fort Worth</h3>
+                        <span class="pop">Population: ~950,000</span>
+                        <p>Commonly linked with Dallas, it is a city that celebrates its Western heritage through its
+                            historic stockyards and world-class museums.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="grid-col-right">
+            <div class="bento-card">
+                <div class="card-title">Neighbors</div>
+                <div class="tags">
+                    <a href="./newmexico.html" class="tag tag-state">New Mexico</a>
+                    <a href="./oklahoma.html" class="tag tag-state">Oklahoma</a>
+                    <a href="./arkansas.html" class="tag tag-state">Arkansas</a>
+                    <a href="./louisiana.html" class="tag tag-state">Louisiana</a>
+                    <span class="tag tag-country">Mexico</span>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.95rem; color: var(--text-dark);"><strong>Region:</strong> <a
+                        href="../us_regions.html#south-map" class="tag tag-region">South</a></p>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Key Landmarks & Economy</div>
+                <div style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Space Center Houston:</strong> The official visitor center
+                    for NASA's Johnson Space Center and a premier destination for learning about the history and future
+                    of human spaceflight.
+                </div>
+                <div style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">The Oil Industry:</strong> Texas is the heart of America's
+                    energy sector, leading the nation in crude oil and natural gas production, which drives much of its
+                    massive economy.
+                </div>
+                <div style="font-size: 0.9rem; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">King Ranch:</strong> One of the largest and most famous
+                    ranches in the world, covering 825,000 acres, symbolizing the state's deep agricultural and cattle
+                    raising roots.
+                </div>
+            </div>
+
+            <!-- DID YOU KNOW? -->
+            <div class="bento-card">
+                <div class="card-title">Did You Know?</div>
+                <ul style="padding-left: 20px; color: var(--text-dark); font-size: 0.9rem; line-height: 1.6;">
+                    <li style="margin-bottom: 12px;">Texas is the only state to have the <strong>flags of six different
+                            nations</strong> fly over it during its history.</li>
+                    <li style="margin-bottom: 12px;">The <strong>State Capitol</strong> in Austin is the largest in the
+                        U.S. by floor space and stands taller than the National Capitol in Washington, D.C.</li>
+                    <li>Texas has its own <strong>separate power grid</strong>, making it the only state in the
+                        contiguous U.S. that is not connected to the national electrical grids.</li>
+                </ul>
+            </div>
+
+            <div class="bento-card animate-on-scroll">
+                <div class="card-title">Demographics</div>
+                <canvas id="demoChart" style="max-height: 200px;"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+
+    <script id="state-data">
+        window.stateConfig = {
+            timezone: "America/Chicago",
+            weatherQuery: "Austin,TX,US",
+            charts: {
+                growthChart: {
+                    type: 'line',
+                    data: {
+                        labels: ['1980', '1990', '2000', '2010', '2020'],
+                        datasets: [{
+                            label: 'Population (Millions)',
+                            data: [14.2, 17.0, 20.9, 25.1, 29.1],
+                            borderColor: '#B71C1C',
+                            backgroundColor: 'rgba(183, 28, 28, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: { responsive: true, plugins: { legend: { display: false } } }
+                },
+                demoChart: {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Hispanic', 'White', 'Black', 'Asian', 'Other'],
+                        datasets: [{
+                            data: [40.4, 39.7, 11.6, 5.2, 3.1],
+                            backgroundColor: ['#BA68C8', '#FFD54F', '#FC8865', '#64B5F6', '#A1887F'],
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { position: 'right', labels: { boxWidth: 10 } } }
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    
+
+    <!-- TOOLTIP LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tooltip = document.createElement('div');
+            tooltip.className = 'premium-tooltip';
+            tooltip.innerHTML = '<span class="tooltip-title"></span><span class="tooltip-content"></span>';
+            document.body.appendChild(tooltip);
+
+            const tooltipTrigger = document.querySelector('.stat-box[data-tooltip]');
+
+            tooltipTrigger.addEventListener('mouseenter', (e) => {
+                const title = tooltipTrigger.getAttribute('data-tooltip-title');
+                const content = tooltipTrigger.getAttribute('data-tooltip-content');
+                tooltip.querySelector('.tooltip-title').innerText = title;
+                tooltip.querySelector('.tooltip-content').innerHTML = content;
+
+                tooltip.style.visibility = 'visible';
+                gsap.to(tooltip, {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    duration: 0.4,
+                    ease: "back.out(1.7)"
+                });
+            });
+
+            tooltipTrigger.addEventListener('mousemove', (e) => {
+                gsap.to(tooltip, {
+                    x: e.clientX + 20,
+                    y: e.clientY - 20,
+                    duration: 0.2,
+                    ease: "power1.out"
+                });
+            });
+
+            tooltipTrigger.addEventListener('mouseleave', () => {
+                gsap.to(tooltip, {
+                    opacity: 0,
+                    y: 10,
+                    scale: 0.95,
+                    duration: 0.3,
+                    ease: "power2.in",
+                    onComplete: () => {
+                        tooltip.style.visibility = 'hidden';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

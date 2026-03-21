@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <meta charset="UTF-8">
+    <title>Louisiana: Interactive Dashboard | Interactive USA Map</title>
+    <meta name='keywords' content='Louisiana, US states, interactive map, dashboard, statistics, education'>
+    <link rel='canonical' href='https://interactiveusmap.info/states/louisiana.html'>
+
+    <!-- Open Graph / Facebook -->
+    <meta property='og:type' content='website'>
+    <meta property='og:url' content='https://interactiveusmap.info/states/louisiana.html'>
+    <meta property='og:title' content='Louisiana: Interactive Dashboard | Interactive USA Map'>
+    <meta property='og:description'
+        content='Louisiana State Dashboard: Overview, history, landmarks, and fun facts for students.'>
+    <meta property='og:image' content='https://interactiveusmap.info/Maps/Louisiana.svg'>
+
+    <!-- Twitter -->
+    <meta property='twitter:card' content='summary_large_image'>
+    <meta property='twitter:url' content='https://interactiveusmap.info/states/louisiana.html'>
+    <meta property='twitter:title' content='Louisiana: Interactive Dashboard | Interactive USA Map'>
+    <meta property='twitter:description'
+        content='Louisiana State Dashboard: Overview, history, landmarks, and fun facts for students.'>
+    <meta property='twitter:image' content='https://interactiveusmap.info/Maps/Louisiana.svg'>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Louisiana State Dashboard: Overview, history, landmarks, and fun facts for students.">
+
+    <link rel="stylesheet" href="../src/style.css">
+
+    <!-- GSAP for Entry Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6478771599019529"
+        crossorigin="anonymous"></script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "AdministrativeArea",
+        "name": "Louisiana",
+        "description": "Louisiana State Dashboard: Overview, history, landmarks, and fun facts for students.",
+        "url": "https://interactiveusmap.info/states/louisiana.html",
+        "image": "https://interactiveusmap.info/Maps/Louisiana.svg",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressRegion": "Louisiana"
+        }
+    }
+    </script>
+    <style id="nav-inline-style">
+        .top-nav {
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity .22s ease, transform .22s ease
+        }
+
+        .top-nav[data-ready="true"] {
+            opacity: 1;
+            transform: none
+        }
+    </style>
+    <style>
+        /* EXPERIMENTAL TOOLTIP */
+        .premium-tooltip {
+            position: fixed;
+            pointer-events: none;
+            background: rgba(0, 51, 85, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 12px 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            color: #fff;
+            font-size: 0.9rem;
+            z-index: 10000;
+            opacity: 0;
+            transform: translateY(10px) scale(0.95);
+            visibility: hidden;
+        }
+
+        .tooltip-title {
+            font-weight: 800;
+            color: #72a4f2;
+            display: block;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+        }
+
+        .tooltip-content {
+            display: block;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        .stat-box[data-tooltip] {
+            cursor: help;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .stat-box[data-tooltip]:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What is the capital of Louisiana?", "acceptedAnswer": {"@type": "Answer", "text": "The capital of Louisiana is shown in the page header (Live Status area)."}},
+            {"@type": "Question", "name": "How many people live in Louisiana?", "acceptedAnswer": {"@type": "Answer", "text": "Population and quick stats are available in the 'Quick Stats' section of this page."}},
+            {"@type": "Question", "name": "When was Louisiana founded or admitted to the Union?", "acceptedAnswer": {"@type": "Answer", "text": "Founding and statehood details are provided in the 'Additional Information' and 'Quick Stats' sections on this page."}},
+            {"@type": "Question", "name": "What is Louisiana known for?", "acceptedAnswer": {"@type": "Answer", "text": "This page outlines Louisiana's notable features, landmarks and economic highlights in the overview and landmarks sections."}}
+        ]
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- Inject Navbar via JS -->
+    <script src="../src/main.js"></script>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="reveal-text">Louisiana</h1>
+                <div class="subtitle reveal-text">The Pelican State</div>
+            </div>
+
+            <img src="../Flags/Flag_of_Louisiana.svg"
+                alt="State flag of Louisiana featuring a white pelican mother feeding her three young in a nest atop a blue field"
+                aria-label="State flag of Louisiana" class="flag-img reveal-text">
+
+            <div class="live-status reveal-text">
+                <div class="status-item">
+                    <span class="status-label">Time</span>
+                    <span class="status-value" id="time-display">--:-- --</span>
+                </div>
+                <!-- Capital City for Weather: Baton Rouge -->
+                <div class="status-item" style="border-left: 1px solid rgba(255,255,255,0.2); padding-left: 20px;">
+                    <span class="status-label">Baton Rouge</span>
+                    <span class="status-value" id="weather-display">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DASHBOARD GRID -->
+    <div class="dashboard-container">
+
+        <!-- LEFT COLUMN -->
+        <div class="grid-col-left">
+            <div class="bento-card">
+                <div class="card-title">Quick Stats</div>
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <span class="stat-num">4.6M</span>
+                        <span class="stat-label">Population</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">#25</span>
+                        <span class="stat-label">Rank</span>
+                    </div>
+                    <div class="stat-box" data-tooltip="true" data-tooltip-title="Statehood Details"
+                        data-tooltip-content="Joined: April 30, 1812<br>Order: 18th State to join US">
+                        <span class="stat-num">1812</span>
+                        <span class="stat-label">Joined</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">52.4k</span>
+                        <span class="stat-label">Area (mi²)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Map</div>
+                <img class="map-img" src="../Maps/Louisiana.svg"
+                    alt="Geographical map showing the layout of Louisiana, identifying its boot-like shape bordering the Gulf of Mexico and the Mississippi River"
+                    aria-label="Map of the State of Louisiana" role="img">
+                <p style="font-size: 0.9em; color: var(--text-muted); margin-top: 15px;">
+                </p>
+            </div>
+
+            <div class="bento-card" style="text-align: center;">
+                <div class="card-title">Seal and Motto</div>
+                <img class="seal-img" src="../Seals/Seal_of_Louisiana.svg"
+                    alt="Official seal of Louisiana featuring a brown pelican and her young, symbolizing self-sacrifice and devotion"
+                    aria-label="Official Seal of the State of Louisiana">
+                <div
+                    style="margin-top: 15px; font-weight: 600; font-style: italic; color: var(--primary); text-align: center;">
+                    "Union, Justice, Confidence"</div>
+            </div>
+
+
+            <div class="bento-card">
+                <div class="card-title">Additional Information</div>
+                <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 5px;">
+                    <div>
+                        <span
+                            style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #5f5d5d;">Abbreviation</span>
+                        <span style="font-size: 1.2rem; font-weight: 600; color: var(--text-dark);">LA</span>
+                    </div>
+                    <div>
+                        <span
+                            style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #5f5d5d;">Motto
+                            Origin</span>
+                        <p style="margin: 2px 0 0; font-size: 0.9rem; color: var(--text-dark);">
+                            Reflects the values of the early state constitution.
+                        </p>
+                        <p style="margin: 5px 0 0; font-size: 0.85rem; color: #454444; font-style: italic;">
+                            Adopted 1812.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card animate-on-scroll">
+                <div class="card-title">Population Growth</div>
+                <canvas id="growthChart" style="max-height: 200px;"></canvas>
+            </div>
+        </div>
+
+        <!-- CENTER COLUMN -->
+        <div class="grid-col-center">
+            <!-- OVERVIEW -->
+            <div class="bento-card">
+                <div class="card-title">Overview</div>
+                <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">
+                    Louisiana, the "Pelican State," is a mesmerizing cultural melting pot where French, Spanish,
+                    African, and Native American heritages collide. Famed for its unique Creole soul and Cajun heart, it
+                    is a global leader in energy production, world-class shipping, and its legendary musical and
+                    culinary traditions today.
+                </p>
+            </div>
+
+            <!-- HISTORICAL SIGNIFICANCE -->
+            <div class="bento-card">
+                <div class="card-title">Historical Significance</div>
+                <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">
+                    Louisiana officially joined the Union on April 30, 1812, as the 18th state. As the crown jewel of
+                    the massive 1803 Louisiana Purchase, it transformed American history, serving as the pivotal gateway
+                    to the Mississippi River and the site of the legendary Battle of New Orleans during the War of 1812.
+                </p>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Top Cities & Hubs</div>
+
+                <div class="city-item">
+                    <div class="city-rank">1</div>
+                    <div class="city-info">
+                        <h3>New Orleans</h3>
+                        <span class="pop">Population: ~385,000</span>
+                        <p>The "Big Easy," a world-renowned global destination famed for its historic French Quarter,
+                            legendary jazz heritage, and its status as one of the world's most vital and busiest
+                            international shipping ports.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">2</div>
+                    <div class="city-info">
+                        <h3>Baton Rouge</h3>
+                        <span class="pop">Population: ~225,000</span>
+                        <p>The state capital and a major industrial hub on the Mississippi River, hosting the nation's
+                            fourth-largest refinery and serving as a massive center for research, technology, and higher
+                            education.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">3</div>
+                    <div class="city-info">
+                        <h3>Shreveport</h3>
+                        <span class="pop">Population: ~185,000</span>
+                        <p>A thriving commercial and cultural center in northwest Louisiana, famed for its riverfront
+                            entertainment, historic charm, and its role as a significant hub for healthcare and the
+                            natural gas industry.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">4</div>
+                    <div class="city-info">
+                        <h3>Lafayette</h3>
+                        <span class="pop">Population: ~125,000</span>
+                        <p>The undisputed "Heart of Acadiana," this vibrant city is the global epicenter of Cajun
+                            culture, celebrate for its incredible music scene, festivals, and a fast-growing high-tech
+                            and medical sector.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">5</div>
+                    <div class="city-info">
+                        <h3>Lake Charles</h3>
+                        <span class="pop">Population: ~80,000</span>
+                        <p>A significant industrial and tourism hub in southwest Louisiana, renowned for its extensive
+                            petrochemical facilities, vibrant casino resorts, and its status as a gateway to the state's
+                            lush coastal wetlands.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="grid-col-right">
+            <div class="bento-card">
+                <div class="card-title">Neighbors</div>
+                <div class="tags">
+                    <a href="./arkansas.html" class="tag tag-state">Arkansas</a>
+                    <a href="./mississippi.html" class="tag tag-state">Mississippi</a>
+                    <a href="./texas.html" class="tag tag-state">Texas</a>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.95rem; color: var(--text-dark);"><strong>Region:</strong> <a
+                        href="../us_regions.html#south-map" class="tag tag-region">South</a></p>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Key Landmarks & Economy</div>
+                <div style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">French Quarter:</strong> The oldest neighborhood in New
+                    Orleans, a world-famous National Historic Landmark defined by its iron-wrought balconies and vibrant
+                    nightlife.
+                </div>
+                <div style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Jean Lafitte Preserve:</strong> A massive National Historical
+                    Park protecting the state's iconic bayous, swamps, and marshes while preserving its unique delta
+                    history.
+                </div>
+                <div style="font-size: 0.9rem; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Energy & Port Titan:</strong> Louisiana is a massive global
+                    producer of natural gas and home to the Port of South Louisiana, the largest tonnage port in the
+                    Western Hemisphere.
+                </div>
+            </div>
+
+            <!-- DID YOU KNOW? -->
+            <div class="bento-card">
+                <div class="card-title">Did You Know?</div>
+                <ul style="padding-left: 20px; color: var(--text-dark); font-size: 0.9rem; line-height: 1.6;">
+                    <li style="margin-bottom: 12px;">Louisiana is the only state in the U.S. whose legal system is
+                        derived from the Napoleonic Code of France, rather than English Common Law.</li>
+                    <li style="margin-bottom: 12px;">The state is home to the world's longest bridge over water, the
+                        Lake Pontchartrain Causeway, stretching over 23.8 miles.</li>
+                    <li>Louisiana does not have counties; instead, it is divided into 64 parishes, a unique
+                        terminology dating back to its French and Spanish colonial heritage.</li>
+                </ul>
+            </div>
+
+            <div class="bento-card animate-on-scroll">
+                <div class="card-title">Demographics</div>
+                <canvas id="demoChart" style="max-height: 200px;"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+
+    <script id="state-data">
+        window.stateConfig = {
+            timezone: "America/Chicago",
+            weatherQuery: "Baton Rouge,LA,US",
+            charts: {
+                growthChart: {
+                    type: 'line',
+                    data: {
+                        labels: ['1980', '1990', '2000', '2010', '2020'],
+                        datasets: [{
+                            label: 'Population (Millions)',
+                            data: [4.21, 4.22, 4.47, 4.53, 4.66],
+                            borderColor: '#8E24AA',
+                            backgroundColor: 'rgba(142, 36, 170, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: { responsive: true, plugins: { legend: { display: false } } }
+                },
+                demoChart: {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['White', 'Black', 'Hispanic', 'Asian', 'Other'],
+                        datasets: [{
+                            data: [57.1, 31.2, 5.5, 1.8, 4.4],
+                            backgroundColor: ['#FFD54F', '#FC8865', '#BA68C8', '#64B5F6', '#81C784'],
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { position: 'right', labels: { boxWidth: 10 } } }
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    
+
+    <!-- TOOLTIP LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tooltip = document.createElement('div');
+            tooltip.className = 'premium-tooltip';
+            tooltip.innerHTML = '<span class="tooltip-title"></span><span class="tooltip-content"></span>';
+            document.body.appendChild(tooltip);
+
+            const tooltipTrigger = document.querySelector('.stat-box[data-tooltip]');
+
+            tooltipTrigger.addEventListener('mouseenter', (e) => {
+                const title = tooltipTrigger.getAttribute('data-tooltip-title');
+                const content = tooltipTrigger.getAttribute('data-tooltip-content');
+                tooltip.querySelector('.tooltip-title').innerText = title;
+                tooltip.querySelector('.tooltip-content').innerHTML = content;
+
+                tooltip.style.visibility = 'visible';
+                gsap.to(tooltip, {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    duration: 0.4,
+                    ease: "back.out(1.7)"
+                });
+            });
+
+            tooltipTrigger.addEventListener('mousemove', (e) => {
+                gsap.to(tooltip, {
+                    x: e.clientX + 20,
+                    y: e.clientY - 20,
+                    duration: 0.2,
+                    ease: "power1.out"
+                });
+            });
+
+            tooltipTrigger.addEventListener('mouseleave', () => {
+                gsap.to(tooltip, {
+                    opacity: 0,
+                    y: 10,
+                    scale: 0.95,
+                    duration: 0.3,
+                    ease: "power2.in",
+                    onComplete: () => {
+                        tooltip.style.visibility = 'hidden';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
+

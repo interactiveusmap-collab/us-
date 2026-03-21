@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <meta charset="UTF-8">
+    <title>Rhode Island: Interactive Dashboard | Interactive USA Map</title>
+    <meta name='keywords' content='Rhode Island, US states, interactive map, dashboard, statistics, education'>
+    <link rel='canonical' href='https://interactiveusmap.info/states/rhodeisland.html'>
+
+    <!-- Open Graph / Facebook -->
+    <meta property='og:type' content='website'>
+    <meta property='og:url' content='https://interactiveusmap.info/states/rhodeisland.html'>
+    <meta property='og:title' content='Rhode Island: Interactive Dashboard | Interactive USA Map'>
+    <meta property='og:description'
+        content='Rhode Island State Dashboard: Overview, history, landmarks, and fun facts for students.'>
+    <meta property='og:image' content='https://interactiveusmap.info/Maps/RhodeIsland.svg'>
+
+    <!-- Twitter -->
+    <meta property='twitter:card' content='summary_large_image'>
+    <meta property='twitter:url' content='https://interactiveusmap.info/states/rhodeisland.html'>
+    <meta property='twitter:title' content='Rhode Island: Interactive Dashboard | Interactive USA Map'>
+    <meta property='twitter:description'
+        content='Rhode Island State Dashboard: Overview, history, landmarks, and fun facts for students.'>
+    <meta property='twitter:image' content='https://interactiveusmap.info/Maps/RhodeIsland.svg'>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Rhode Island State Dashboard: Overview, history, landmarks, and fun facts for students.">
+
+    <link rel="stylesheet" href="../src/style.css">
+
+    <!-- GSAP for Entry Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6478771599019529"
+        crossorigin="anonymous"></script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "AdministrativeArea",
+        "name": "Rhode Island",
+        "description": "Rhode Island State Dashboard: Overview, history, landmarks, and fun facts for students.",
+        "url": "https://interactiveusmap.info/states/rhodeisland.html",
+        "image": "https://interactiveusmap.info/Maps/RhodeIsland.svg",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressRegion": "Rhode Island"
+        }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What is the capital of Rhode Island?", "acceptedAnswer": {"@type": "Answer", "text": "The capital of Rhode Island is shown in the page header (Live Status area)."}},
+            {"@type": "Question", "name": "How many people live in Rhode Island?", "acceptedAnswer": {"@type": "Answer", "text": "Population and quick stats are available in the 'Quick Stats' section of this page."}},
+            {"@type": "Question", "name": "When was Rhode Island founded or admitted to the Union?", "acceptedAnswer": {"@type": "Answer", "text": "Founding and statehood details are provided in the 'Additional Information' and 'Quick Stats' sections on this page."}},
+            {"@type": "Question", "name": "What is Rhode Island known for?", "acceptedAnswer": {"@type": "Answer", "text": "This page outlines Rhode Island's notable features, landmarks and economic highlights in the overview and landmarks sections."}}
+        ]
+    }
+    </script>
+    <style id="nav-inline-style">
+        .top-nav{opacity:0;transform:translateY(-6px);transition:opacity .22s ease,transform .22s ease}
+        .top-nav[data-ready="true"]{opacity:1;transform:none}
+    </style>
+    <style>
+        /* EXPERIMENTAL TOOLTIP */
+        .premium-tooltip {
+            position: fixed;
+            pointer-events: none;
+            background: rgba(0, 51, 85, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 12px 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            color: #fff;
+            font-size: 0.9rem;
+            z-index: 10000;
+            opacity: 0;
+            transform: translateY(10px) scale(0.95);
+            visibility: hidden;
+        }
+
+        .tooltip-title {
+            font-weight: 800;
+            color: #72a4f2;
+            display: block;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+        }
+
+        .tooltip-content {
+            display: block;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        .stat-box[data-tooltip] {
+            cursor: help;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .stat-box[data-tooltip]:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+        }
+    </style>
+</head>
+
+<body>
+
+    <script src="../src/main.js"></script>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="reveal-text">Rhode Island</h1>
+                <div class="subtitle reveal-text">The Ocean State</div>
+            </div>
+
+            <img src="../Flags/Flag_of_Rhode_Island.svg"
+                alt="State flag of Rhode Island featuring a golden anchor surrounded by thirteen gold stars on a white field"
+                aria-label="State flag of Rhode Island" class="flag-img reveal-text">
+
+            <div class="live-status reveal-text">
+                <div class="status-item">
+                    <span class="status-label">Time</span>
+                    <span class="status-value" id="time-display">--:-- --</span>
+                </div>
+                <!-- Capital City for Weather: Providence -->
+                <div class="status-item" style="border-left: 1px solid rgba(255,255,255,0.2); padding-left: 20px;">
+                    <span class="status-label">Providence</span>
+                    <span class="status-value" id="weather-display">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DASHBOARD GRID -->
+    <div class="dashboard-container">
+
+        <!-- LEFT COLUMN -->
+        <div class="grid-col-left">
+            <div class="bento-card">
+                <div class="card-title">Quick Stats</div>
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <span class="stat-num">1.1M</span>
+                        <span class="stat-label">Population</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">#43</span>
+                        <span class="stat-label">Rank</span>
+                    </div>
+                    <div class="stat-box" data-tooltip="true" data-tooltip-title="Statehood Details"
+                        data-tooltip-content="Joined: May 29, 1790<br>Order: 13th State to join US">
+                        <span class="stat-num">1790</span>
+                        <span class="stat-label">Joined</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">1.2k</span>
+                        <span class="stat-label">Area (mi²)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Map</div>
+                <img class="map-img" src="../Maps/Rhode_Island.svg"
+                    alt="Geographical map showing the small coastline and numerous islands of Rhode Island within Narragansett Bay"
+                    aria-label="Map of the State of Rhode Island" role="img">
+                <p style="font-size: 0.9em; color: var(--text-muted); margin-top: 15px;">
+                </p>
+            </div>
+
+            <div class="bento-card" style="text-align: center;">
+                <div class="card-title">Seal and Motto</div>
+                <img class="seal-img" src="../Seals/Seal_of_Rhode_Island.svg"
+                    alt="Official seal of Rhode Island featuring a blue anchor with the word HOPE below it"
+                    aria-label="Official Seal of the State of Rhode Island">
+                <div
+                    style="margin-top: 15px; font-weight: 600; font-style: italic; color: var(--primary); text-align: center;">
+                    "Hope"</div>
+            </div>
+
+
+            <div class="bento-card">
+                <div class="card-title">Additional Information</div>
+                <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 5px;">
+                    <div>
+                        <span
+                            style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #5f5d5d;">Abbreviation</span>
+                        <span style="font-size: 1.2rem; font-weight: 600; color: var(--text-dark);">RI</span>
+                    </div>
+                    <div>
+                        <span
+                            style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #5f5d5d;">Origin</span>
+                        <p style="margin: 2px 0 0; font-size: 0.9rem; color: var(--text-dark);">
+                            One of the 13 Original Colonies
+                        </p>
+                        <p style="margin: 5px 0 0; font-size: 0.85rem; color: #454444; font-style: italic;">
+                            Last of the 13 colonies to ratify the Constitution.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card animate-on-scroll">
+                <div class="card-title">Population Growth</div>
+                <canvas id="growthChart" style="max-height: 200px;"></canvas>
+            </div>
+        </div>
+
+        <!-- CENTER COLUMN -->
+        <div class="grid-col-center">
+            <!-- OVERVIEW -->
+            <div class="bento-card">
+                <div class="card-title">Overview</div>
+                <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">
+                    Rhode Island is the smallest state in the union by land area, but it packs a significant punch with
+                    its dense population and over 400 miles of stunning coastline. Known as the "Ocean State," it serves
+                    as a major center for sailing, education, and maritime history, providing a unique blend of colonial
+                    charm and modern innovation today.
+                </p>
+            </div>
+
+            <!-- HISTORICAL SIGNIFICANCE -->
+            <div class="bento-card">
+                <div class="card-title">Historical Significance</div>
+                <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">
+                    Rhode Island officially joined the United States on May 29, 1790, as the 13th state. It was the last
+                    of the original colonies to ratify the Constitution, reflecting its fierce commitment to religious
+                    freedom and individual rights. Today, its historic sites stand as a testament to its role as the
+                    birthplace of the American Industrial Revolution.
+                </p>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Top Cities & Hubs</div>
+
+                <div class="city-item">
+                    <div class="city-rank">1</div>
+                    <div class="city-info">
+                        <h3>Providence</h3>
+                        <span class="pop">Population: ~190,000</span>
+                        <p>The state capital and largest city, known for its vibrant arts scene, historic jewelry
+                            district, and the stunning WaterFire installation.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">2</div>
+                    <div class="city-info">
+                        <h3>Warwick</h3>
+                        <span class="pop">Population: ~82,000</span>
+                        <p>A major commercial hub housing the state's main airport, known for its extensive coastline
+                            and shopping destinations.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">3</div>
+                    <div class="city-info">
+                        <h3>Cranston</h3>
+                        <span class="pop">Population: ~82,000</span>
+                        <p>A diverse and thriving city adjacent to Providence, offering a mix of established residential
+                            and commercial centers.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">4</div>
+                    <div class="city-info">
+                        <h3>Pawtucket</h3>
+                        <span class="pop">Population: ~75,000</span>
+                        <p>A historic city known as the Cradle of the Industrial Revolution, now a growing hub for
+                            artists and creative industries.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">5</div>
+                    <div class="city-info">
+                        <h3>East Providence</h3>
+                        <span class="pop">Population: ~47,000</span>
+                        <p>A prominent residential city located along the Seekonk River, offering community-oriented
+                            atmosphere and scenic views.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="grid-col-right">
+            <div class="bento-card">
+                <div class="card-title">Neighbors</div>
+                <div class="tags">
+                    <a href="./massachusetts.html" class="tag tag-state">Massachusetts</a>
+                    <a href="./connecticut.html" class="tag tag-state">Connecticut</a>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.95rem; color: var(--text-dark);"><strong>Region:</strong> <a
+                        href="../us_regions.html#northeast-map" class="tag tag-region">Northeast</a></p>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Key Landmarks & Economy</div>
+                <div style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Newport Mansions:</strong> These stunning Gilded Age "summer
+                    cottages" built by wealthy industrialist families showcase late 19th-century opulence and remain a
+                    world-class attraction.
+                </div>
+                <div style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Cliff Walk:</strong> This scenic pedestrian walkway along the
+                    rugged coast of Newport provides breathtaking ocean views while weaving past historic and majestic
+                    mansions.
+                </div>
+                <div style="font-size: 0.9rem; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Education & Health:</strong> Home to prestige institutions
+                    like Brown University, Rhode Island drives its economy through advanced research, design, and
+                    healthcare.
+                </div>
+            </div>
+
+            <!-- DID YOU KNOW? -->
+            <div class="bento-card">
+                <div class="card-title">Did You Know?</div>
+                <ul style="padding-left: 20px; color: var(--text-dark); font-size: 0.9rem; line-height: 1.6;">
+                    <li style="margin-bottom: 12px;">Despite its name, most of Rhode Island is part of the mainland,
+                        though it includes over <strong>30 islands</strong> within Narragansett Bay.</li>
+                    <li style="margin-bottom: 12px;">The state is home to the <strong>oldest carousel</strong> in the
+                        United States, the Flying Horse Carousel in Watch Hill, in operation since 1884.</li>
+                    <li>Rhode Island was the <strong>first colony</strong> to declare its independence from Great
+                        Britain on May 4, 1776, two months before the national declaration.</li>
+                </ul>
+            </div>
+
+            <div class="bento-card animate-on-scroll">
+                <div class="card-title">Demographics</div>
+                <canvas id="demoChart" style="max-height: 200px;"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+
+    <script id="state-data">
+        window.stateConfig = {
+            timezone: "America/New_York",
+            weatherQuery: "Providence,RI,US",
+            charts: {
+                growthChart: {
+                    type: 'line',
+                    data: {
+                        labels: ['1980', '1990', '2000', '2010', '2020'],
+                        datasets: [{
+                            label: 'Population (Millions)',
+                            data: [0.95, 1.00, 1.05, 1.05, 1.10],
+                            borderColor: '#0277BD',
+                            backgroundColor: 'rgba(2, 119, 189, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: { responsive: true, plugins: { legend: { display: false } } }
+                },
+                demoChart: {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['White', 'Hispanic', 'Black', 'Asian', 'Two or More'],
+                        datasets: [{
+                            data: [69.9, 16.6, 5.8, 3.6, 4.1],
+                            backgroundColor: ['#90CAF9', '#BA68C8', '#FC8865', '#64B5F6', '#81C784'],
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { position: 'right', labels: { boxWidth: 10 } } }
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    
+
+    <!-- TOOLTIP LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tooltip = document.createElement('div');
+            tooltip.className = 'premium-tooltip';
+            tooltip.innerHTML = '<span class="tooltip-title"></span><span class="tooltip-content"></span>';
+            document.body.appendChild(tooltip);
+
+            const tooltipTrigger = document.querySelector('.stat-box[data-tooltip]');
+
+            tooltipTrigger.addEventListener('mouseenter', (e) => {
+                const title = tooltipTrigger.getAttribute('data-tooltip-title');
+                const content = tooltipTrigger.getAttribute('data-tooltip-content');
+                tooltip.querySelector('.tooltip-title').innerText = title;
+                tooltip.querySelector('.tooltip-content').innerHTML = content;
+
+                tooltip.style.visibility = 'visible';
+                gsap.to(tooltip, {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    duration: 0.4,
+                    ease: "back.out(1.7)"
+                });
+            });
+
+            tooltipTrigger.addEventListener('mousemove', (e) => {
+                gsap.to(tooltip, {
+                    x: e.clientX + 20,
+                    y: e.clientY - 20,
+                    duration: 0.2,
+                    ease: "power1.out"
+                });
+            });
+
+            tooltipTrigger.addEventListener('mouseleave', () => {
+                gsap.to(tooltip, {
+                    opacity: 0,
+                    y: 10,
+                    scale: 0.95,
+                    duration: 0.3,
+                    ease: "power2.in",
+                    onComplete: () => {
+                        tooltip.style.visibility = 'hidden';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
+

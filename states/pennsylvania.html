@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <meta charset="UTF-8">
+    <title>Pennsylvania: Interactive Dashboard | Interactive USA Map</title>
+    <meta name='keywords' content='Pennsylvania, US states, interactive map, dashboard, statistics, education'>
+    <link rel='canonical' href='https://interactiveusmap.info/states/pennsylvania.html'>
+
+    <!-- Open Graph / Facebook -->
+    <meta property='og:type' content='website'>
+    <meta property='og:url' content='https://interactiveusmap.info/states/pennsylvania.html'>
+    <meta property='og:title' content='Pennsylvania: Interactive Dashboard | Interactive USA Map'>
+    <meta property='og:description'
+        content='Pennsylvania State Dashboard: Overview, history, landmarks, and fun facts for students.'>
+    <meta property='og:image' content='https://interactiveusmap.info/Maps/Pennsylvania.svg'>
+
+    <!-- Twitter -->
+    <meta property='twitter:card' content='summary_large_image'>
+    <meta property='twitter:url' content='https://interactiveusmap.info/states/pennsylvania.html'>
+    <meta property='twitter:title' content='Pennsylvania: Interactive Dashboard | Interactive USA Map'>
+    <meta property='twitter:description'
+        content='Pennsylvania State Dashboard: Overview, history, landmarks, and fun facts for students.'>
+    <meta property='twitter:image' content='https://interactiveusmap.info/Maps/Pennsylvania.svg'>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Pennsylvania State Dashboard: Overview, history, landmarks, and fun facts for students.">
+
+    <!-- Google Fonts removed to eliminate external request; using system font stack in style.css -->
+
+    <link rel="stylesheet" href="../src/style.css">
+
+    <!-- GSAP for Entry Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6478771599019529"
+        crossorigin="anonymous"></script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "AdministrativeArea",
+        "name": "Pennsylvania",
+        "description": "Pennsylvania State Dashboard: Overview, history, landmarks, and fun facts for students.",
+        "url": "https://interactiveusmap.info/states/pennsylvania.html",
+        "image": "https://interactiveusmap.info/Maps/Pennsylvania.svg",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressRegion": "Pennsylvania"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What is the capital of Pennsylvania?", "acceptedAnswer": {"@type": "Answer", "text": "The capital of Pennsylvania is shown in the page header (Live Status area)."}},
+            {"@type": "Question", "name": "How many people live in Pennsylvania?", "acceptedAnswer": {"@type": "Answer", "text": "Population and quick stats are available in the 'Quick Stats' section of this page."}},
+            {"@type": "Question", "name": "When was Pennsylvania founded or admitted to the Union?", "acceptedAnswer": {"@type": "Answer", "text": "Founding and statehood details are provided in the 'Additional Information' and 'Quick Stats' sections on this page."}},
+            {"@type": "Question", "name": "What is Pennsylvania known for?", "acceptedAnswer": {"@type": "Answer", "text": "This page outlines Pennsylvania's notable features, landmarks and economic highlights in the overview and landmarks sections."}}
+        ]
+    }
+    </script>
+    <style id="nav-inline-style">
+        .top-nav{opacity:0;transform:translateY(-6px);transition:opacity .22s ease,transform .22s ease}
+        .top-nav[data-ready="true"]{opacity:1;transform:none}
+    </style>
+    <style>
+        /* EXPERIMENTAL TOOLTIP */
+        .premium-tooltip {
+            position: fixed;
+            pointer-events: none;
+            background: rgba(0, 51, 85, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 12px 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            color: #fff;
+            font-size: 0.9rem;
+            z-index: 10000;
+            opacity: 0;
+            transform: translateY(10px) scale(0.95);
+            visibility: hidden;
+        }
+
+        .tooltip-title {
+            font-weight: 800;
+            color: #72a4f2;
+            display: block;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+        }
+
+        .tooltip-content {
+            display: block;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        .stat-box[data-tooltip] {
+            cursor: help;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .stat-box[data-tooltip]:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+        }
+    </style>
+</head>
+
+<body>
+
+    <script src="../src/main.js"></script>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="reveal-text">Pennsylvania</h1>
+                <div class="subtitle reveal-text">The Keystone State</div>
+            </div>
+
+            <img src="../Flags/Flag_of_Pennsylvania.svg"
+                alt="State flag of Pennsylvania featuring the state coat of arms supported by two draft horses on a blue field"
+                aria-label="State flag of Pennsylvania" class="flag-img reveal-text">
+
+            <div class="live-status reveal-text">
+                <div class="status-item">
+                    <span class="status-label">Time</span>
+                    <span class="status-value" id="time-display">--:-- --</span>
+                </div>
+                <!-- Capital City for Weather: Harrisburg -->
+                <div class="status-item" style="border-left: 1px solid rgba(255,255,255,0.2); padding-left: 20px;">
+                    <span class="status-label">Harrisburg</span>
+                    <span class="status-value" id="weather-display">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DASHBOARD GRID -->
+    <div class="dashboard-container">
+
+        <!-- LEFT COLUMN -->
+        <div class="grid-col-left">
+            <div class="bento-card">
+                <div class="card-title">Quick Stats</div>
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <span class="stat-num">13.0M</span>
+                        <span class="stat-label">Population</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">#5</span>
+                        <span class="stat-label">Rank</span>
+                    </div>
+                    <div class="stat-box" data-tooltip="true" data-tooltip-title="Statehood Details"
+                        data-tooltip-content="Joined: December 12, 1787<br>Order: 2nd State to join US">
+                        <span class="stat-num">1787</span>
+                        <span class="stat-label">Joined</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">46.0k</span>
+                        <span class="stat-label">Area (mi²)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Map</div>
+                <img class="map-img" src="../Maps/Pennsylvania.svg"
+                    alt="Geographical map showing the outline of Pennsylvania including its border with Lake Erie in the northwest"
+                    aria-label="Map of the State of Pennsylvania" role="img">
+                <p style="font-size: 0.9em; color: var(--text-muted); margin-top: 15px;">
+                </p>
+            </div>
+
+            <div class="bento-card" style="text-align: center;">
+                <div class="card-title">Seal and Motto</div>
+                <img class="seal-img" src="../Seals/Seal_of_Pennsylvania.svg"
+                    alt="Official seal of Pennsylvania featuring a shield with a ship, a plow, and sheaves of wheat, topped by a bald eagle"
+                    aria-label="Official Seal of the State of Pennsylvania">
+                <div
+                    style="margin-top: 15px; font-weight: 600; font-style: italic; color: var(--primary); text-align: center;">
+                    "Virtue, Liberty, and Independence"</div>
+            </div>
+
+
+            <div class="bento-card">
+                <div class="card-title">Additional Information</div>
+                <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 5px;">
+                    <div>
+                        <span
+                            style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #5f5d5d;">Abbreviation</span>
+                        <span style="font-size: 1.2rem; font-weight: 600; color: var(--text-dark);">PA</span>
+                    </div>
+                    <div>
+                        <span
+                            style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #5f5d5d;">Origin</span>
+                        <p style="margin: 2px 0 0; font-size: 0.9rem; color: var(--text-dark);">
+                            One of the 13 Original Colonies
+                        </p>
+                        <p style="margin: 5px 0 0; font-size: 0.85rem; color: #454444; font-style: italic;">
+                            Second state to ratify the Constitution.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card animate-on-scroll">
+                <div class="card-title">Population Growth</div>
+                <canvas id="growthChart" style="max-height: 200px;"></canvas>
+            </div>
+        </div>
+
+        <!-- CENTER COLUMN -->
+        <div class="grid-col-center">
+            <!-- OVERVIEW -->
+            <div class="bento-card">
+                <div class="card-title">Overview</div>
+                <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">
+                    Pennsylvania is a historic and diverse state in the Northeastern U.S., serving as a vital bridge
+                    between the Atlantic coast and the Midwest. Known as the "Keystone State" for its central role in
+                    the nation's founding, it offers a rich blend of urban industrial centers and scenic rural
+                    landscapes for students and travelers alike today.
+                </p>
+            </div>
+
+            <!-- HISTORICAL SIGNIFICANCE -->
+            <div class="bento-card">
+                <div class="card-title">Historical Significance</div>
+                <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">
+                    Pennsylvania officially joined the Union on December 12, 1787, as the 2nd state. It played a pivotal
+                    role in the American Revolution, hosting the Continental Congress in Philadelphia where the
+                    Declaration of Independence and the U.S. Constitution were debated and signed, marking it as the
+                    birthplace of American democracy.
+                </p>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Top Cities & Hubs</div>
+
+                <div class="city-item">
+                    <div class="city-rank">1</div>
+                    <div class="city-info">
+                        <h3>Philadelphia</h3>
+                        <span class="pop">Population: ~1.6M</span>
+                        <p>The "Birthplace of America," known for its rich history, the iconic Liberty Bell, and its
+                            world-famous Philly cheesesteaks.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">2</div>
+                    <div class="city-info">
+                        <h3>Pittsburgh</h3>
+                        <span class="pop">Population: ~300,000</span>
+                        <p>The "Steel City," now a thriving hub for technology, healthcare, and higher education at the
+                            confluence of three major rivers.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">3</div>
+                    <div class="city-info">
+                        <h3>Allentown</h3>
+                        <span class="pop">Population: ~125,000</span>
+                        <p>A major industrial city in the Lehigh Valley, known for its historic role in manufacturing
+                            and its growing cultural scene.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">4</div>
+                    <div class="city-info">
+                        <h3>Erie</h3>
+                        <span class="pop">Population: ~95,000</span>
+                        <p>Located on the beautiful shores of Lake Erie, this city is a major port and hub for tourism,
+                            education, and manufacturing.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">5</div>
+                    <div class="city-info">
+                        <h3>Reading</h3>
+                        <span class="pop">Population: ~95,000</span>
+                        <p>A historic city known for its railroad history, surrounding hills, and its vibrant
+                            agricultural and transportation heritage.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="grid-col-right">
+            <div class="bento-card">
+                <div class="card-title">Neighbors</div>
+                <div class="tags">
+                    <a href="./newyork.html" class="tag tag-state">New York</a>
+                    <a href="./newjersey.html" class="tag tag-state">New Jersey</a>
+                    <a href="./delaware.html" class="tag tag-state">Delaware</a>
+                    <a href="./maryland.html" class="tag tag-state">Maryland</a>
+                    <a href="./westvirginia.html" class="tag tag-state">West Virginia</a>
+                    <a href="./ohio.html" class="tag tag-state">Ohio</a>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.95rem; color: var(--text-dark);"><strong>Region:</strong> <a
+                        href="../us_regions.html#northeast-map" class="tag tag-region">Northeast</a></p>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Key Landmarks & Economy</div>
+                <div style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Independence Hall:</strong> This UNESCO World Heritage site
+                    in Philadelphia is the historic location where the United States was born, serving as the setting
+                    for the adoption of the nation's foundational documents.
+                </div>
+                <div style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Hershey's Chocolate World:</strong> Located in Hershey, this
+                    iconic landmark celebrates Pennsylvania's role as a major hub for food manufacturing and is known
+                    globally as "The Sweetest Place on Earth."
+                </div>
+                <div style="font-size: 0.9rem; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Gettysburg National Military Park:</strong> This site
+                    commemorates the turning point of the American Civil War, preserving the battlefield where the Union
+                    army halted the Confederate invasion of the North in 1863.
+                </div>
+            </div>
+
+            <!-- DID YOU KNOW? -->
+            <div class="bento-card">
+                <div class="card-title">Did You Know?</div>
+                <ul style="padding-left: 20px; color: var(--text-dark); font-size: 0.9rem; line-height: 1.6;">
+                    <li style="margin-bottom: 12px;">Pennsylvania is home to the first <strong>public zoo</strong> in
+                        the United States, the Philadelphia Zoo, which opened its gates to visitors on July 1, 1874.
+                    </li>
+                    <li style="margin-bottom: 12px;">The state is famous for being the <strong>Snack Food Capital of the
+                            World</strong>, producing a vast majority of the nation's pretzels and potato chips in its
+                        central regions.</li>
+                    <li>The <strong>Liberty Bell</strong>, an iconic symbol of American independence, originally cracked
+                        during its first test ring in Philadelphia in 1752 and has since become a global icon.</li>
+                </ul>
+            </div>
+
+            <div class="bento-card animate-on-scroll">
+                <div class="card-title">Demographics</div>
+                <canvas id="demoChart" style="max-height: 200px;"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+
+    <script id="state-data">
+        window.stateConfig = {
+            timezone: "America/New_York",
+            weatherQuery: "Harrisburg,PA,US",
+            charts: {
+                growthChart: {
+                    type: 'line',
+                    data: {
+                        labels: ['1980', '1990', '2000', '2010', '2020'],
+                        datasets: [{
+                            label: 'Population (Millions)',
+                            data: [11.86, 11.88, 12.28, 12.70, 13.00],
+                            borderColor: '#0277BD',
+                            backgroundColor: 'rgba(2, 119, 189, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: { responsive: true, plugins: { legend: { display: false } } }
+                },
+                demoChart: {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['White', 'Black', 'Hispanic', 'Asian', 'Two or More'],
+                        datasets: [{
+                            data: [74.5, 10.5, 8.1, 3.9, 3.0],
+                            backgroundColor: ['#90CAF9', '#BA68C8', '#FC8865', '#64B5F6', '#81C784'],
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { position: 'right', labels: { boxWidth: 10 } } }
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    
+
+    <!-- TOOLTIP LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tooltip = document.createElement('div');
+            tooltip.className = 'premium-tooltip';
+            tooltip.innerHTML = '<span class="tooltip-title"></span><span class="tooltip-content"></span>';
+            document.body.appendChild(tooltip);
+
+            const tooltipTrigger = document.querySelector('.stat-box[data-tooltip]');
+
+            tooltipTrigger.addEventListener('mouseenter', (e) => {
+                const title = tooltipTrigger.getAttribute('data-tooltip-title');
+                const content = tooltipTrigger.getAttribute('data-tooltip-content');
+                tooltip.querySelector('.tooltip-title').innerText = title;
+                tooltip.querySelector('.tooltip-content').innerHTML = content;
+
+                tooltip.style.visibility = 'visible';
+                gsap.to(tooltip, {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    duration: 0.4,
+                    ease: "back.out(1.7)"
+                });
+            });
+
+            tooltipTrigger.addEventListener('mousemove', (e) => {
+                gsap.to(tooltip, {
+                    x: e.clientX + 20,
+                    y: e.clientY - 20,
+                    duration: 0.2,
+                    ease: "power1.out"
+                });
+            });
+
+            tooltipTrigger.addEventListener('mouseleave', () => {
+                gsap.to(tooltip, {
+                    opacity: 0,
+                    y: 10,
+                    scale: 0.95,
+                    duration: 0.3,
+                    ease: "power2.in",
+                    onComplete: () => {
+                        tooltip.style.visibility = 'hidden';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
+

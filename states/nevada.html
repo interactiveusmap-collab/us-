@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <meta charset="UTF-8">
+    <title>Nevada: Interactive Dashboard | Interactive USA Map</title>
+    <meta name='keywords' content='Nevada, US states, interactive map, dashboard, statistics, education'>
+    <link rel='canonical' href='https://interactiveusmap.info/states/nevada.html'>
+
+    <!-- Open Graph / Facebook -->
+    <meta property='og:type' content='website'>
+    <meta property='og:url' content='https://interactiveusmap.info/states/nevada.html'>
+    <meta property='og:title' content='Nevada: Interactive Dashboard | Interactive USA Map'>
+    <meta property='og:description'
+        content='Nevada State Dashboard: Overview, history, landmarks, and fun facts for students.'>
+    <meta property='og:image' content='https://interactiveusmap.info/Maps/Nevada.svg'>
+
+    <!-- Twitter -->
+    <meta property='twitter:card' content='summary_large_image'>
+    <meta property='twitter:url' content='https://interactiveusmap.info/states/nevada.html'>
+    <meta property='twitter:title' content='Nevada: Interactive Dashboard | Interactive USA Map'>
+    <meta property='twitter:description'
+        content='Nevada State Dashboard: Overview, history, landmarks, and fun facts for students.'>
+    <meta property='twitter:image' content='https://interactiveusmap.info/Maps/Nevada.svg'>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Nevada State Dashboard: Overview, history, landmarks, and fun facts for students.">
+
+    <style id="nav-inline-style">
+        .top-nav {
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity .22s ease, transform .22s ease
+        }
+
+        .top-nav[data-ready="true"] {
+            opacity: 1;
+            transform: none
+        }
+    </style>
+    <link rel="stylesheet" href="../src/style.css">
+
+    <!-- GSAP for Entry Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6478771599019529"
+        crossorigin="anonymous"></script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "AdministrativeArea",
+        "name": "Nevada",
+        "description": "Nevada State Dashboard: Overview, history, landmarks, and fun facts for students.",
+        "url": "https://interactiveusmap.info/states/nevada.html",
+        "image": "https://interactiveusmap.info/Maps/Nevada.svg",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressRegion": "Nevada"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What is the capital of Nevada?", "acceptedAnswer": {"@type": "Answer", "text": "The capital of Nevada is shown in the page header (Live Status area)."}},
+            {"@type": "Question", "name": "How many people live in Nevada?", "acceptedAnswer": {"@type": "Answer", "text": "Population and quick stats are available in the 'Quick Stats' section of this page."}},
+            {"@type": "Question", "name": "When was Nevada founded or admitted to the Union?", "acceptedAnswer": {"@type": "Answer", "text": "Founding and statehood details are provided in the 'Additional Information' and 'Quick Stats' sections on this page."}},
+            {"@type": "Question", "name": "What is Nevada known for?", "acceptedAnswer": {"@type": "Answer", "text": "This page outlines Nevada's notable features, landmarks and economic highlights in the overview and landmarks sections."}}
+        ]
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- Inject Navbar via JS -->
+    <script src="../src/main.js"></script>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="reveal-text">Nevada</h1>
+                <div class="subtitle reveal-text">The Silver State</div>
+            </div>
+
+            <img src="../Flags/Flag_of_Nevada.svg"
+                alt="State flag of Nevada featuring a blue field with a silver star in the upper left corner, surrounded by yellow sagebrush and the words 'Battle Born'"
+                aria-label="State flag of Nevada" class="flag-img reveal-text">
+
+            <div class="live-status reveal-text">
+                <div class="status-item">
+                    <span class="status-label">Time</span>
+                    <span class="status-value" id="time-display">--:-- --</span>
+                </div>
+                <!-- Capital City: Carson City -->
+                <div class="status-item" style="border-left: 1px solid rgba(255,255,255,0.2); padding-left: 20px;">
+                    <span class="status-label">Carson City</span>
+                    <span class="status-value" id="weather-display">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DASHBOARD GRID -->
+    <div class="dashboard-container">
+
+        <!-- LEFT COLUMN -->
+        <div class="grid-col-left">
+            <div class="bento-card">
+                <div class="card-title">Quick Stats</div>
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <span class="stat-num">3.2M</span>
+                        <span class="stat-label">Population</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">#32</span>
+                        <span class="stat-label">Rank</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">1864</span>
+                        <span class="stat-label">Joined</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">110k</span>
+                        <span class="stat-label">Area (mi²)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Map</div>
+                <img class="map-img" src="../Maps/Nevada.svg"
+                    alt="Geographical map of Nevada displaying its extensive borders, arid Mojave Desert landscapes in the south, and prominent mountain ranges throughout its terrain"
+                    aria-label="Map of the State of Nevada" role="img">
+                <p style="font-size: 0.9em; color: var(--text-muted); margin-top: 15px;">
+                </p>
+            </div>
+
+            <div class="bento-card" style="text-align: center;">
+                <div class="card-title">Seal and Motto</div>
+                <img class="seal-img" src="../Seals/Seal_of_Nevada.svg"
+                    alt="Official Seal of Nevada depicting a silver mine, a locomotive, and a plow, symbolizing the state's industrial, mineral, and agricultural foundations"
+                    aria-label="Official Seal of the State of Nevada">
+                <div
+                    style="margin-top: 15px; font-weight: 600; font-style: italic; color: var(--primary); text-align: center;">
+                    "All For Our Country"</div>
+            </div>
+
+
+            <div class="bento-card">
+                <div class="card-title">Additional Information</div>
+                <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 5px;">
+                    <div>
+                        <span
+                            style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #5f5d5d;">Abbreviation</span>
+                        <span style="font-size: 1.2rem; font-weight: 600; color: var(--text-dark);">NV</span>
+                    </div>
+                    <div>
+                        <span
+                            style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #5f5d5d;">Motto
+                            Origin</span>
+                        <p style="margin: 2px 0 0; font-size: 0.9rem; color: var(--text-dark);">
+                            "All For Our Country"
+                        </p>
+                        <p style="margin: 5px 0 0; font-size: 0.85rem; color: #454444; font-style: italic;">
+                            Adopted 1866.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card animate-on-scroll">
+                <div class="card-title">Population Growth</div>
+                <canvas id="growthChart" style="max-height: 200px;"></canvas>
+            </div>
+        </div>
+
+        <!-- CENTER COLUMN -->
+        <div class="grid-col-center">
+            <!-- OVERVIEW -->
+            <div class="bento-card">
+                <div class="card-title">Overview</div>
+                <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">
+                    Nevada boasts a mesmerizing landscape dominated by the expansive Mojave Desert, a region
+                    sculpted by millennia of geological activity. Renowned as the entertainment capital of the
+                    world, Las Vegas thrives on its hotels and shows. Nevada’s history includes a storied
+                    silver mining tradition, a legacy profoundly impacting the state’s economic foundation
+                    and diverse industrial heritage.
+                </p>
+            </div>
+
+            <!-- HISTORICAL SIGNIFICANCE -->
+            <div class="bento-card">
+                <div class="card-title">Historical Significance</div>
+                <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">
+                    Nevada formally joined the United States on October 31, 1864, becoming the 36th state
+                    within the burgeoning nation. This strategic incorporation solidified the region’s position
+                    in the western expansion, fueled by resource extraction and territorial disputes. It
+                    continues to be a vital player in American commerce and energy production in the modern
+                    era today.
+                </p>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Top Cities & Hubs</div>
+
+                <div class="city-item">
+                    <div class="city-rank">1</div>
+                    <div class="city-info">
+                        <h3>Las Vegas</h3>
+                        <span class="pop">Population: ~650,000</span>
+                        <p>World-famous for its nightlife, entertainment, and tourism industry. The economic engine of
+                            the state.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">2</div>
+                    <div class="city-info">
+                        <h3>Henderson</h3>
+                        <span class="pop">Population: ~330,000</span>
+                        <p>A major suburb of Las Vegas, known for its high quality of life and business-friendly
+                            environment.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">3</div>
+                    <div class="city-info">
+                        <h3>Reno</h3>
+                        <span class="pop">Population: ~270,000</span>
+                        <p>Known as "The Biggest Little City in the World," a hub for gaming, tourism, and growing tech.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">4</div>
+                    <div class="city-info">
+                        <h3>North Las Vegas</h3>
+                        <span class="pop">Population: ~275,000</span>
+                        <p>A rapidly growing city with a strong industrial and logistics sector.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">5</div>
+                    <div class="city-info">
+                        <h3>Carson City</h3>
+                        <span class="pop">Population: ~58,000</span>
+                        <p>The state capital, located in the Eagle Valley and serving as the political center since
+                            statehood.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="grid-col-right">
+            <div class="bento-card">
+                <div class="card-title">Neighbors</div>
+                <div class="tags">
+                    <a href="./california.html" class="tag tag-state">California</a>
+                    <a href="./oregon.html" class="tag tag-state">Oregon</a>
+                    <a href="./idaho.html" class="tag tag-state">Idaho</a>
+                    <a href="./utah.html" class="tag tag-state">Utah</a>
+                    <a href="./arizona.html" class="tag tag-state">Arizona</a>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.95rem; color: var(--text-dark);"><strong>Region:</strong> <a
+                        href="../us_regions.html#west-map" class="tag tag-region">West</a></p>
+            </div>
+
+            <!-- KEY LANDMARKS & ECONOMY -->
+            <div class="bento-card">
+                <div class="card-title">Key Landmarks & Economy</div>
+                <div style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Las Vegas Strip:</strong> This iconic stretch of towering
+                    hotels and entertainment venues attracts millions annually, fueling Nevada's massive global tourism
+                    industry.
+                </div>
+                <div style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Hoover Dam:</strong> A massive engineering marvel on
+                    the Colorado River border, providing hydroelectric power and water to the Southwest region today.
+                </div>
+                <div style="font-size: 0.9rem; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Comstock Lode:</strong> Historically significant, this
+                    silver deposit revolutionized mining and facilitated Nevada's admission to the Union during the
+                    American Civil War.
+                </div>
+            </div>
+
+            <!-- DID YOU KNOW? -->
+            <div class="bento-card">
+                <div class="card-title">Did You Know?</div>
+                <ul style="padding-left: 20px; color: var(--text-dark); font-size: 0.9rem; line-height: 1.6;">
+                    <li style="margin-bottom: 12px;">Nevada’s vast and sparsely populated landscape has fostered a
+                        unique
+                        sense of independence amongst its residents.</li>
+                    <li style="margin-bottom: 12px;">The state’s unique geography and climate have resulted in a
+                        remarkable
+                        diversity of rare plant species.</li>
+                    <li>Las Vegas has evolved into the world's leading luxury entertainment hub astonishingly quickly
+                        for visitors.</li>
+                </ul>
+            </div>
+
+            <div class="bento-card animate-on-scroll">
+                <div class="card-title">Demographics</div>
+                <canvas id="demoChart" style="max-height: 200px;"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+
+    <script id="state-data">
+        window.stateConfig = {
+            timezone: "America/Los_Angeles",
+            weatherQuery: "Carson City,NV,US",
+            charts: {
+                growthChart: {
+                    type: 'line',
+                    data: {
+                        labels: ['1980', '1990', '2000', '2010', '2020'],
+                        datasets: [{
+                            label: 'Population (Millions)',
+                            data: [0.80, 1.20, 2.00, 2.70, 3.10],
+                            borderColor: '#0277BD',
+                            backgroundColor: 'rgba(2, 119, 189, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: { responsive: true, plugins: { legend: { display: false } } }
+                },
+                demoChart: {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['White', 'Hispanic', 'Black', 'Asian', 'Two or More'],
+                        datasets: [{
+                            data: [45.9, 29.2, 10.3, 8.6, 6.0],
+                            backgroundColor: ['#90CAF9', '#BA68C8', '#FC8865', '#64B5F6', '#81C784'],
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { position: 'right', labels: { boxWidth: 10 } } }
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    
+</body>
+
+</html>
+

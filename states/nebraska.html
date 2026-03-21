@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <meta charset="UTF-8">
+    <title>Nebraska: Interactive Dashboard | Interactive USA Map</title>
+    <meta name='keywords' content='Nebraska, US states, interactive map, dashboard, statistics, education'>
+    <link rel='canonical' href='https://interactiveusmap.info/states/nebraska.html'>
+
+    <!-- Open Graph / Facebook -->
+    <meta property='og:type' content='website'>
+    <meta property='og:url' content='https://interactiveusmap.info/states/nebraska.html'>
+    <meta property='og:title' content='Nebraska: Interactive Dashboard | Interactive USA Map'>
+    <meta property='og:description'
+        content='Nebraska State Dashboard: Overview, history, landmarks, and fun facts for students.'>
+    <meta property='og:image' content='https://interactiveusmap.info/Maps/Nebraska.svg'>
+
+    <!-- Twitter -->
+    <meta property='twitter:card' content='summary_large_image'>
+    <meta property='twitter:url' content='https://interactiveusmap.info/states/nebraska.html'>
+    <meta property='twitter:title' content='Nebraska: Interactive Dashboard | Interactive USA Map'>
+    <meta property='twitter:description'
+        content='Nebraska State Dashboard: Overview, history, landmarks, and fun facts for students.'>
+    <meta property='twitter:image' content='https://interactiveusmap.info/Maps/Nebraska.svg'>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Nebraska State Dashboard: Overview, history, landmarks, and fun facts for students.">
+
+    <link rel="stylesheet" href="../src/style.css">
+
+    <style id="nav-inline-style">
+        .top-nav {
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity .22s ease, transform .22s ease
+        }
+
+        .top-nav[data-ready="true"] {
+            opacity: 1;
+            transform: none
+        }
+    </style>
+
+    <!-- GSAP for Entry Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6478771599019529"
+        crossorigin="anonymous"></script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "AdministrativeArea",
+        "name": "Nebraska",
+        "description": "Nebraska State Dashboard: Overview, history, landmarks, and fun facts for students.",
+        "url": "https://interactiveusmap.info/states/nebraska.html",
+        "image": "https://interactiveusmap.info/Maps/Nebraska.svg",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressRegion": "Nebraska"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What is the capital of Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "The capital of Nebraska is shown in the page header (Live Status area)."}},
+            {"@type": "Question", "name": "How many people live in Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "Population and quick stats are available in the 'Quick Stats' section of this page."}},
+            {"@type": "Question", "name": "When was Nebraska founded or admitted to the Union?", "acceptedAnswer": {"@type": "Answer", "text": "Founding and statehood details are provided in the 'Additional Information' and 'Quick Stats' sections on this page."}},
+            {"@type": "Question", "name": "What is Nebraska known for?", "acceptedAnswer": {"@type": "Answer", "text": "This page outlines Nebraska's notable features, landmarks and economic highlights in the overview and landmarks sections."}}
+        ]
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- Inject Navbar via JS -->
+    <script src="../src/main.js"></script>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="reveal-text">Nebraska</h1>
+                <div class="subtitle reveal-text">The Cornhusker State</div>
+            </div>
+
+            <img src="../Flags/Flag_of_Nebraska.svg"
+                alt="State flag of Nebraska featuring a dark blue field with the state seal in the center, symbolizing agriculture and commerce through a locomotive and steamboat"
+                aria-label="State flag of Nebraska" class="flag-img reveal-text">
+
+            <div class="live-status reveal-text">
+                <div class="status-item">
+                    <span class="status-label">Time</span>
+                    <span class="status-value" id="time-display">--:-- --</span>
+                </div>
+                <!-- Capital City: Lincoln -->
+                <div class="status-item" style="border-left: 1px solid rgba(255,255,255,0.2); padding-left: 20px;">
+                    <span class="status-label">Lincoln</span>
+                    <span class="status-value" id="weather-display">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DASHBOARD GRID -->
+    <div class="dashboard-container">
+
+        <!-- LEFT COLUMN -->
+        <div class="grid-col-left">
+            <div class="bento-card">
+                <div class="card-title">Quick Stats</div>
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <span class="stat-num">1.97M</span>
+                        <span class="stat-label">Population</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">#37</span>
+                        <span class="stat-label">Rank</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">1867</span>
+                        <span class="stat-label">Joined</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">77.3k</span>
+                        <span class="stat-label">Area (mi²)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Map</div>
+                <img class="map-img" src="../Maps/Nebraska.svg"
+                    alt="Geographical map of Nebraska displaying its location in the central Great Plains, highlighting the path of the Platte River and the Missouri River border"
+                    aria-label="Map of the State of Nebraska" role="img">
+                <p style="font-size: 0.9em; color: var(--text-muted); margin-top: 15px;">
+                </p>
+            </div>
+
+            <div class="bento-card" style="text-align: center;">
+                <div class="card-title">Seal and Motto</div>
+                <img class="seal-img" src="../Seals/Seal_of_Nebraska.svg"
+                    alt="Official Seal of Nebraska portraying a steamship, a blacksmith, and a harvester, symbolizing the state's industrial and agricultural foundations"
+                    aria-label="Official Seal of the State of Nebraska">
+                <div
+                    style="margin-top: 15px; font-weight: 600; font-style: italic; color: var(--primary); text-align: center;">
+                    "Equality Before the Law"</div>
+            </div>
+
+
+            <div class="bento-card">
+                <div class="card-title">Additional Information</div>
+                <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 5px;">
+                    <div>
+                        <span
+                            style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #5f5d5d;">Abbreviation</span>
+                        <span style="font-size: 1.2rem; font-weight: 600; color: var(--text-dark);">NE</span>
+                    </div>
+                    <div>
+                        <span
+                            style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #5f5d5d;">Motto
+                            Origin</span>
+                        <p style="margin: 2px 0 0; font-size: 0.9rem; color: var(--text-dark);">
+                            "Equality before the law"
+                        </p>
+                        <p style="margin: 5px 0 0; font-size: 0.85rem; color: #454444; font-style: italic;">
+                            Adopted 1867.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card animate-on-scroll">
+                <div class="card-title">Population Growth</div>
+                <canvas id="growthChart" style="max-height: 200px;"></canvas>
+            </div>
+        </div>
+
+        <!-- CENTER COLUMN -->
+        <div class="grid-col-center">
+            <!-- OVERVIEW -->
+            <div class="bento-card">
+                <div class="card-title">Overview</div>
+                <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">
+                    Nebraska, often called 'The Cornhusker State,' is a pivotal agricultural powerhouse within
+                    the Great Plains region, internationally renowned for its exceptional corn production and
+                    substantial beef industry. The state proudly holds a significant position as an agricultural
+                    leader, showcasing its rich agricultural traditions, robust economy, and the unique
+                    navigational landmark of Chimney Rock.
+                </p>
+            </div>
+
+            <!-- HISTORICAL SIGNIFICANCE -->
+            <div class="bento-card">
+                <div class="card-title">Historical Significance</div>
+                <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">
+                    Nebraska officially became the 37th state on March 1, 1867, a momentous occasion that
+                    solidified its inclusion within the burgeoning United States. Joining the Union shaped
+                    the West’s expansion and contributed significantly to America's agricultural development.
+                    The state remains a testament to the legacy of pioneers who traversed the historic Platte
+                    River valley trails.
+                </p>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Top Cities & Hubs</div>
+
+                <div class="city-item">
+                    <div class="city-rank">1</div>
+                    <div class="city-info">
+                        <h3>Omaha</h3>
+                        <span class="pop">Population: ~485,000</span>
+                        <p>The largest city in Nebraska, home to the Henry Doorly Zoo and a major center for finance and
+                            logistics.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">2</div>
+                    <div class="city-info">
+                        <h3>Lincoln</h3>
+                        <span class="pop">Population: ~293,000</span>
+                        <p>The state capital and home to the University of Nebraska-Lincoln. Known for its capitol
+                            building and vibrant college culture.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">3</div>
+                    <div class="city-info">
+                        <h3>Bellevue</h3>
+                        <span class="pop">Population: ~63,000</span>
+                        <p>Home to Offutt Air Force Base and part of the Omaha metropolitan area.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">4</div>
+                    <div class="city-info">
+                        <h3>Grand Island</h3>
+                        <span class="pop">Population: ~53,000</span>
+                        <p>A major agricultural and industrial center in central Nebraska.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">5</div>
+                    <div class="city-info">
+                        <h3>Kearney</h3>
+                        <span class="pop">Population: ~34,000</span>
+                        <p>A growing city known for its role as a regional hub and its connection to the historic Oregon
+                            Trail.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="grid-col-right">
+            <div class="bento-card">
+                <div class="card-title">Neighbors</div>
+                <div class="tags">
+                    <a href="./southdakota.html" class="tag tag-state">South Dakota</a>
+                    <a href="./iowa.html" class="tag tag-state">Iowa</a>
+                    <a href="./missouri.html" class="tag tag-state">Missouri</a>
+                    <a href="./kansas.html" class="tag tag-state">Kansas</a>
+                    <a href="./colorado.html" class="tag tag-state">Colorado</a>
+                    <a href="./wyoming.html" class="tag tag-state">Wyoming</a>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.95rem; color: var(--text-dark);"><strong>Region:</strong> <a
+                        href="../us_regions.html#midwest-map" class="tag tag-region">Midwest</a></p>
+            </div>
+
+            <!-- KEY LANDMARKS & ECONOMY -->
+            <div class="bento-card">
+                <div class="card-title">Key Landmarks & Economy</div>
+                <div style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Chimney Rock:</strong> This majestic sandstone formation
+                    served as a vital navigational guide for westward-bound pioneers, powerfully representing American
+                    expansion.
+                </div>
+                <div style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Omaha Finance Hub:</strong> A major economic center home
+                    to Fortune 500 companies and renowned financial institutions, driving the region's diverse economic
+                    growth.
+                </div>
+                <div style="font-size: 0.9rem; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Strategic Cattle Industry:</strong> Nebraska’s robust
+                    cattle industry is a cornerstone of its economy, producing a significant portion of the nation's
+                    beef supply.
+                </div>
+            </div>
+
+            <!-- DID YOU KNOW? -->
+            <div class="bento-card">
+                <div class="card-title">Did You Know?</div>
+                <ul style="padding-left: 20px; color: var(--text-dark); font-size: 0.9rem; line-height: 1.6;">
+                    <li style="margin-bottom: 12px;">Nebraska’s diverse Native American heritage, including the Pawnee
+                        tribe, continues to influence the state’s cultural identity.</li>
+                    <li style="margin-bottom: 12px;">The Homestead Act of eighteen sixty-two greatly encouraged early
+                        settlement across Nebraska’s vast and fertile prairies.</li>
+                    <li>Lincoln city is named in memory of President Abraham Lincoln, an integral figure today.</li>
+                </ul>
+            </div>
+
+            <div class="bento-card animate-on-scroll">
+                <div class="card-title">Demographics</div>
+                <canvas id="demoChart" style="max-height: 200px;"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+
+    <script id="state-data">
+        window.stateConfig = {
+            timezone: "America/Chicago",
+            weatherQuery: "Lincoln,NE,US",
+            charts: {
+                growthChart: {
+                    type: 'line',
+                    data: {
+                        labels: ['1980', '1990', '2000', '2010', '2020'],
+                        datasets: [{
+                            label: 'Population (Millions)',
+                            data: [1.57, 1.58, 1.71, 1.83, 1.96],
+                            borderColor: '#0277BD',
+                            backgroundColor: 'rgba(2, 119, 189, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: { responsive: true, plugins: { legend: { display: false } } }
+                },
+                demoChart: {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['White', 'Hispanic', 'Black', 'Asian', 'Native American'],
+                        datasets: [{
+                            data: [78.4, 11.4, 4.8, 2.5, 0.8],
+                            backgroundColor: ['#90CAF9', '#BA68C8', '#FC8865', '#64B5F6', '#81C784'],
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { position: 'right', labels: { boxWidth: 10 } } }
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    
+</body>
+
+</html>
+

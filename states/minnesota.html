@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <meta charset="UTF-8">
+    <title>Minnesota: Interactive Dashboard | Interactive USA Map</title>
+    <meta name='keywords' content='Minnesota, US states, interactive map, dashboard, statistics, education'>
+    <link rel='canonical' href='https://interactiveusmap.info/states/minnesota.html'>
+
+    <!-- Open Graph / Facebook -->
+    <meta property='og:type' content='website'>
+    <meta property='og:url' content='https://interactiveusmap.info/states/minnesota.html'>
+    <meta property='og:title' content='Minnesota: Interactive Dashboard | Interactive USA Map'>
+    <meta property='og:description'
+        content='Minnesota State Dashboard: Overview, history, landmarks, and fun facts for students.'>
+    <meta property='og:image' content='https://interactiveusmap.info/Maps/Minnesota.svg'>
+
+    <!-- Twitter -->
+    <meta property='twitter:card' content='summary_large_image'>
+    <meta property='twitter:url' content='https://interactiveusmap.info/states/minnesota.html'>
+    <meta property='twitter:title' content='Minnesota: Interactive Dashboard | Interactive USA Map'>
+    <meta property='twitter:description'
+        content='Minnesota State Dashboard: Overview, history, landmarks, and fun facts for students.'>
+    <meta property='twitter:image' content='https://interactiveusmap.info/Maps/Minnesota.svg'>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Minnesota State Dashboard: Overview, history, landmarks, and fun facts for students.">
+
+    <link rel="stylesheet" href="../src/style.css">
+
+    <!-- GSAP for Entry Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6478771599019529"
+        crossorigin="anonymous"></script>
+
+    <style id="nav-inline-style">
+        .top-nav {
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity .22s ease, transform .22s ease
+        }
+
+        .top-nav[data-ready="true"] {
+            opacity: 1;
+            transform: none
+        }
+    </style>
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "AdministrativeArea",
+        "name": "Minnesota",
+        "description": "Minnesota State Dashboard: Overview, history, landmarks, and fun facts for students.",
+        "url": "https://interactiveusmap.info/states/minnesota.html",
+        "image": "https://interactiveusmap.info/Maps/Minnesota.svg",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressRegion": "Minnesota"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What is the capital of Minnesota?", "acceptedAnswer": {"@type": "Answer", "text": "The capital of Minnesota is shown in the page header (Live Status area)."}},
+            {"@type": "Question", "name": "How many people live in Minnesota?", "acceptedAnswer": {"@type": "Answer", "text": "Population and quick stats are available in the 'Quick Stats' section of this page."}},
+            {"@type": "Question", "name": "When was Minnesota founded or admitted to the Union?", "acceptedAnswer": {"@type": "Answer", "text": "Founding and statehood details are provided in the 'Additional Information' and 'Quick Stats' sections on this page."}},
+            {"@type": "Question", "name": "What is Minnesota known for?", "acceptedAnswer": {"@type": "Answer", "text": "This page outlines Minnesota's notable features, landmarks and economic highlights in the overview and landmarks sections."}}
+        ]
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- Inject Navbar via JS -->
+    <script src="../src/main.js"></script>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="reveal-text">Minnesota</h1>
+                <div class="subtitle reveal-text">The North Star State</div>
+            </div>
+
+            <img src="../Flags/Flag_of_Minnesota.svg"
+                alt="State flag of Minnesota featuring a blue field with multiple patterns and stars representing the 19th state in the Union and its various ethnic groups"
+                aria-label="State flag of Minnesota" class="flag-img reveal-text">
+
+            <div class="live-status reveal-text">
+                <div class="status-item">
+                    <span class="status-label">Time</span>
+                    <span class="status-value" id="time-display">--:-- --</span>
+                </div>
+                <!-- Capital City: Saint Paul -->
+                <div class="status-item" style="border-left: 1px solid rgba(255,255,255,0.2); padding-left: 20px;">
+                    <span class="status-label">Saint Paul</span>
+                    <span class="status-value" id="weather-display">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DASHBOARD GRID -->
+    <div class="dashboard-container">
+
+        <!-- LEFT COLUMN -->
+        <div class="grid-col-left">
+            <div class="bento-card">
+                <div class="card-title">Quick Stats</div>
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <span class="stat-num">5.71M</span>
+                        <span class="stat-label">Population</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">#22</span>
+                        <span class="stat-label">Rank</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">1858</span>
+                        <span class="stat-label">Joined</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">86.9k</span>
+                        <span class="stat-label">Area (mi²)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Map</div>
+                <img class="map-img" src="../Maps/Minnesota.svg"
+                    alt="Geographical map showing Minnesota's distinct upper Midwestern shape featuring its border with Lake Superior and its thousands of small lakes"
+                    aria-label="Map of the State of Minnesota" role="img">
+                <p style="font-size: 0.9em; color: var(--text-muted); margin-top: 15px;">
+                </p>
+            </div>
+
+            <div class="bento-card" style="text-align: center;">
+                <div class="card-title">Seal and Motto</div>
+                <img class="seal-img" src="../Seals/Seal_of_Minnesota.svg"
+                    alt="Official Seal of Minnesota showing a Native American warrior on horseback and a peaceful farmer plowing a field near St. Anthony Falls"
+                    aria-label="Official Seal of the State of Minnesota">
+                <div
+                    style="margin-top: 15px; font-weight: 600; font-style: italic; color: var(--primary); text-align: center;">
+                    "L'Étoile du Nord"</div>
+            </div>
+
+
+            <div class="bento-card">
+                <div class="card-title">Additional Information</div>
+                <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 5px;">
+                    <div>
+                        <span
+                            style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #5f5d5d;">Abbreviation</span>
+                        <span style="font-size: 1.2rem; font-weight: 600; color: var(--text-dark);">MN</span>
+                    </div>
+                    <div>
+                        <span
+                            style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #5f5d5d;">Motto
+                            Origin</span>
+                        <p style="margin: 2px 0 0; font-size: 0.9rem; color: var(--text-dark);">
+                            "L'Étoile du Nord" (Translation: "The Star of the North")
+                        </p>
+                        <p style="margin: 5px 0 0; font-size: 0.85rem; color: #454444; font-style: italic;">
+                            Adopted 1861.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card animate-on-scroll">
+                <div class="card-title">Population Growth</div>
+                <canvas id="growthChart" style="max-height: 200px;"></canvas>
+            </div>
+        </div>
+
+        <!-- CENTER COLUMN -->
+        <div class="grid-col-center">
+            <!-- OVERVIEW -->
+            <div class="bento-card">
+                <div class="card-title">Overview</div>
+                <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">
+                    Minnesota, a land of unparalleled beauty, boasts over 10,000 pristine lakes, creating a
+                    breathtaking mosaic across its landscape. The Twin Cities—Minneapolis and St. Paul—serve
+                    as a vibrant cultural hub, brimming with world-class museums and theaters. Its diverse
+                    economy, fueled by giants like Target and Mayo Clinic, contributes significantly to
+                    national innovation, prosperity, and a high quality of life.
+                </p>
+            </div>
+
+            <!-- HISTORICAL SIGNIFICANCE -->
+            <div class="bento-card">
+                <div class="card-title">Historical Significance</div>
+                <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dark);">
+                    Minnesota officially joined the Union on May 11, 1858, becoming the 32nd state and
+                    fulfilling its promise as a burgeoning agricultural frontier. This pivotal moment solidified
+                    its place within the United States, shaping its identity and future development while
+                    establishing a firm foundation for social progress and democratic values that remain central
+                    to its rich and enduring Midwestern heritage.
+                </p>
+            </div>
+
+            <div class="bento-card">
+                <div class="card-title">Top Cities & Hubs</div>
+
+                <div class="city-item">
+                    <div class="city-rank">1</div>
+                    <div class="city-info">
+                        <h3>Minneapolis</h3>
+                        <span class="pop">Population: ~425,000</span>
+                        <p>The largest city in Minnesota, known for its parks, lakes, and vibrant arts scene.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">2</div>
+                    <div class="city-info">
+                        <h3>Saint Paul</h3>
+                        <span class="pop">Population: ~308,000</span>
+                        <p>The state capital, known for its historic districts and European-style architecture.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">3</div>
+                    <div class="city-info">
+                        <h3>Rochester</h3>
+                        <span class="pop">Population: ~121,000</span>
+                        <p>Home to the world-famous Mayo Clinic, a global leader in medical research and care.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">4</div>
+                    <div class="city-info">
+                        <h3>Bloomington</h3>
+                        <span class="pop">Population: ~89,000</span>
+                        <p>Home to the Mall of America, one of the largest shopping and entertainment complexes in the
+                            world.</p>
+                    </div>
+                </div>
+
+                <div class="city-item">
+                    <div class="city-rank">5</div>
+                    <div class="city-info">
+                        <h3>Duluth</h3>
+                        <span class="pop">Population: ~86,000</span>
+                        <p>A major port city on Lake Superior, known for its scenic beauty and maritime history.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="grid-col-right">
+            <div class="bento-card">
+                <div class="card-title">Neighbors</div>
+                <div class="tags">
+                    <a href="./wisconsin.html" class="tag tag-state">Wisconsin</a>
+                    <a href="./iowa.html" class="tag tag-state">Iowa</a>
+                    <a href="./northdakota.html" class="tag tag-state">North Dakota</a>
+                    <a href="./southdakota.html" class="tag tag-state">South Dakota</a>
+                    <span class="tag tag-country">Canada</span>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.95rem; color: var(--text-dark);"><strong>Region:</strong> <a
+                        href="../us_regions.html#midwest-map" class="tag tag-region">Midwest</a></p>
+            </div>
+
+            <!-- KEY LANDMARKS & ECONOMY -->
+            <div class="bento-card">
+                <div class="card-title">Key Landmarks & Economy</div>
+                <div style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Mall of America:</strong> This massive entertainment and
+                    retail complex draws millions annually with diverse shops, an aquarium, and various amusement park
+                    rides.
+                </div>
+                <div style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Boundary Waters:</strong> This pristine wilderness area
+                    offers unparalleled canoeing and camping opportunities, preserving a vast expanse of untouched
+                    forests.
+                </div>
+                <div style="font-size: 0.9rem; color: var(--text-dark);">
+                    <strong style="color: var(--primary);">Voyageurs National Park:</strong> This park showcases the
+                    beauty of the Canadian Shield with a network of waterways for boating, fishing, and wildlife.
+                </div>
+            </div>
+
+            <!-- DID YOU KNOW? -->
+            <div class="bento-card">
+                <div class="card-title">Did You Know?</div>
+                <ul style="padding-left: 20px; color: var(--text-dark); font-size: 0.9rem; line-height: 1.6;">
+                    <li style="margin-bottom: 12px;">Minnesota is nicknamed the ‘Land of 10,000 Lakes’ due to its
+                        network of freshwater lakes.</li>
+                    <li style="margin-bottom: 12px;">Its nickname, 'The North Star State,' originally referred to
+                        guiding light for settlers venturing westward across the prairie.</li>
+                    <li>Minnesota was the first state to have a publicly funded college, Minnesota Agricultural College,
+                        established in 1861.</li>
+                </ul>
+            </div>
+
+            <div class="bento-card animate-on-scroll">
+                <div class="card-title">Demographics</div>
+                <canvas id="demoChart" style="max-height: 200px;"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+
+    <script id="state-data">
+        window.stateConfig = {
+            timezone: "America/Chicago",
+            weatherQuery: "Saint Paul,MN,US",
+            charts: {
+                growthChart: {
+                    type: 'line',
+                    data: {
+                        labels: ['1980', '1990', '2000', '2010', '2020'],
+                        datasets: [{
+                            label: 'Population (Millions)',
+                            data: [4.08, 4.38, 4.92, 5.30, 5.71],
+                            borderColor: '#0277BD',
+                            backgroundColor: 'rgba(2, 119, 189, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: { responsive: true, plugins: { legend: { display: false } } }
+                },
+                demoChart: {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['White', 'Black', 'Asian', 'Hispanic', 'Other'],
+                        datasets: [{
+                            data: [77.5, 7.0, 5.2, 5.6, 4.7],
+                            backgroundColor: ['#90CAF9', '#BA68C8', '#FC8865', '#64B5F6', '#81C784'],
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { position: 'right', labels: { boxWidth: 10 } } }
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    
+</body>
+
+</html>
+

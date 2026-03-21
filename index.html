@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6478771599019529" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-6478771599019529">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive US Map | 50-State Data & Resource Portal</title>
+    <meta name="description" content="Explore the United States with our interactive map. Get real-time weather, population statistics, and detailed dashboards for all states.">
+    <meta name="keywords" content="USA map, interactive map, US states, state statistics, live weather, population data, Interactive USA map with cities, US state dashboards, Clickable map of US states, US geography tool for students, US state rankings by population">
+    <link rel="canonical" href="https://interactiveusmap.info/">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://interactiveusmap.info/">
+    <meta property="og:title" content="Interactive USA Map: US States Dashboard">
+    <meta property="og:description" content="Explore the United States with our interactive map. Real-time data for all 50 states.">
+    <meta property="og:image" content="https://interactiveusmap.info/Maps/interactive-usa-map-dashboard.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://interactiveusmap.info/">
+    <meta property="twitter:title" content="Interactive USA Map: US States Dashboard">
+    <meta property="twitter:description" content="Explore the United States with our interactive map. Real-time data for all 50 states.">
+    <meta property="twitter:image" content="https://interactiveusmap.info/Maps/interactive-usa-map-dashboard.png">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-91EPE5PN4S"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-91EPE5PN4S');
+    </script>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "voqa96z6mi");
+    </script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Interactive USA Map",
+        "url": "https://interactiveusmap.info/",
+        "description": "Interactive dashboard for all 50 US States with live weather, population data, and maps.",
+        "publisher": {
+            "@type": "Organization",
+            "name": "Interactive USA Map",
+            "url": "https://interactiveusmap.info",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://interactiveusmap.info/favicon.svg",
+                "width": 512,
+                "height": 512
+            },
+            "sameAs": ["https://interactiveusmap.info/"]
+        },
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://interactiveusmap.info/index.html?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "United States Demographic and Geographic Data",
+        "description": "Comprehensive dataset for all 50 US states including population, industrial data, and topographic maps.",
+        "url": "https://interactiveusmap.info/",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "isAccessibleForFree": true,
+        "creator": {
+            "@type": "Organization",
+            "name": "Interactive USA Map Project"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "How do I use the interactive US map?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Simply hover your cursor or tap on mobile over any state on the map. Clicking the state will take you directly to its dedicated data portal."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Does this map include all 50 US states?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, our interactive dashboard covers all 50 states plus a dedicated portal for Washington, D.C."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Is the interactive US map mobile-friendly?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Absolutely. The map is built with responsive design, making it easy to click and navigate state portals on smartphones and tablets."
+        }
+      }]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css?v=1.0.2">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand" data-link>
+                <img src="./favicon.svg" alt="USA Logo" class="nav-logo">
+                <span>Interactive USA Map</span>
+            </a>
+            
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-link" data-link>Home</a>
+                <div class="nav-item has-dropdown">
+                    <button class="nav-link dropdown-toggle" id="states-toggle">States <span class="arrow">▾</span></button>
+                    <div class="dropdown-menu" id="states-dropdown">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                <a href="us_regions.html" class="nav-link" data-link>Regions</a>
+                <a href="about.html" class="nav-link" data-link>About</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <div id="app-content">
+        <main class="map-section animate-fade">
+            <div class="map-header-content">
+                <h1>Interactive US Map: 50-State Data & Resource Portal</h1>
+                <p>Select a state to access <strong>real-time statistics</strong>, <strong>live weather</strong>, and
+                    <strong>detailed maps</strong> for all 50 US states.
+                </p>
+            </div>
+            <div class="map-container">
+                <div id="svg-map-container"></div>
+            </div>
+
+            <section class="map-footer-content">
+                <p>
+                    Welcome to the most intuitive interactive US map designed for rapid navigation and state-level data
+                    access. Whether you are a student, researcher, or business professional, our United States dashboard
+                    provides a visual gateway to all 50 states and the District of Columbia.
+                </p>
+
+                <h2>Explore the Interactive USA Map Dashboard</h2>
+                <p>
+                    Our tool is built for speed and ease of use. Simply click on any state within the interactive map to be
+                    instantly redirected to a dedicated state portal. Each sub-portal is optimized to provide a focused look
+                    at that specific region's geography and data.
+                </p>
+
+                <p><strong>Key Features of Our Mapping Tool:</strong></p>
+                <ul class="content-list">
+                    <li><strong>Full 50-State Coverage:</strong> Access customized dashboards for every state, from the West
+                        Coast to the Atlantic.</li>
+                    <li><strong>Mobile-Ready Interface:</strong> Seamlessly navigate the US map on mobile or tablet devices
+                        with touch-optimized clicking.</li>
+                    <li><strong>Zero-Lag Navigation:</strong> Built for performance, ensuring your transition from the
+                        national map to state data is instantaneous.</li>
+                    <li><strong>Educational Resource:</strong> An ideal tool for learning US geography and state locations
+                        through an engaging, clickable interface.</li>
+                </ul>
+
+                <h2>Navigate the United States by Region</h2>
+                <p>
+                    To help you find information faster, we have organized our state portals into four primary geographic
+                    regions. Use the links below or click the map above to begin your search.
+                </p>
+
+                <h4>The Northeast</h4>
+                <p>
+                    Explore the historical and economic hubs of the Northeastern United States. Access portals for <a
+                        href="states/connecticut.html" data-link>Connecticut</a>, <a href="states/maine.html" data-link>Maine</a>, <a
+                        href="states/massachusetts.html" data-link>Massachusetts</a>, <a href="states/newhampshire.html" data-link>New
+                        Hampshire</a>, <a href="states/rhodeisland.html" data-link>Rhode Island</a>, <a
+                        href="states/vermont.html" data-link>Vermont</a>, <a href="states/newjersey.html" data-link>New Jersey</a>, <a
+                        href="states/newyork.html" data-link>New York</a>, and <a href="states/pennsylvania.html" data-link>Pennsylvania</a>.
+                </p>
+
+                <h4>The Midwest</h4>
+                <p>
+                    From the Great Lakes to the Great Plains, our Midwest state map covers <a
+                        href="states/illinois.html" data-link>Illinois</a>, <a href="states/indiana.html" data-link>Indiana</a>, <a
+                        href="states/michigan.html" data-link>Michigan</a>, <a href="states/ohio.html" data-link>Ohio</a>, <a
+                        href="states/wisconsin.html" data-link>Wisconsin</a>, <a href="states/iowa.html" data-link>Iowa</a>, <a
+                        href="states/kansas.html" data-link>Kansas</a>,
+                    <a href="states/minnesota.html" data-link>Minnesota</a>, <a href="states/missouri.html" data-link>Missouri</a>, <a
+                        href="states/nebraska.html" data-link>Nebraska</a>, <a href="states/northdakota.html" data-link>North Dakota</a>, and <a
+                        href="states/southdakota.html" data-link>South Dakota</a>.
+                </p>
+
+                <h4>The South</h4>
+                <p>
+                    Navigate the diverse landscapes of the Southern US, including <a
+                        href="states/delaware.html" data-link>Delaware</a>, <a href="states/florida.html" data-link>Florida</a>, <a
+                        href="states/georgia.html" data-link>Georgia</a>, <a href="states/maryland.html" data-link>Maryland</a>, <a
+                        href="states/northcarolina.html" data-link>North Carolina</a>, <a href="states/southcarolina.html" data-link>South
+                        Carolina</a>, <a href="states/virginia.html" data-link>Virginia</a>, <a
+                        href="states/districtofcolumbia.html" data-link>District of Columbia</a>, <a
+                        href="states/westvirginia.html" data-link>West Virginia</a>, <a href="states/alabama.html" data-link>Alabama</a>, <a
+                        href="states/kentucky.html" data-link>Kentucky</a>, <a href="states/mississippi.html" data-link>Mississippi</a>, <a
+                        href="states/tennessee.html" data-link>Tennessee</a>, <a href="states/arkansas.html" data-link>Arkansas</a>, <a
+                        href="states/louisiana.html" data-link>Louisiana</a>, <a href="states/oklahoma.html" data-link>Oklahoma</a>, and <a
+                        href="states/texas.html" data-link>Texas</a>.
+                </p>
+
+                <h4>The West</h4>
+                <p>
+                    Discover the vast regions of the Western United States. Click for data on <a
+                        href="states/arizona.html" data-link>Arizona</a>, <a href="states/colorado.html" data-link>Colorado</a>, <a
+                        href="states/idaho.html" data-link>Idaho</a>, <a href="states/montana.html" data-link>Montana</a>, <a
+                        href="states/nevada.html" data-link>Nevada</a>,
+                    <a href="states/newmexico.html" data-link>New Mexico</a>, <a href="states/utah.html" data-link>Utah</a>, <a
+                        href="states/wyoming.html" data-link>Wyoming</a>, <a href="states/alaska.html" data-link>Alaska</a>, <a
+                        href="states/california.html" data-link>California</a>, <a href="states/hawaii.html" data-link>Hawaii</a>, <a
+                        href="states/oregon.html" data-link>Oregon</a>, and <a href="states/washington.html" data-link>Washington</a>.
+                </p>
+
+                <hr style="border: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); margin: 40px 0;">
+
+                <h2>Frequently Asked Questions (FAQ)</h2>
+
+                <h3>How do I find a specific state on the interactive map?</h3>
+                <p>Simply hover your cursor over any region of the map. The state name will highlight, and clicking it will take you directly to that state’s dedicated data portal.</p>
+
+                <h3>Does this map include all 50 US states?</h3>
+                <p>Yes. Our dashboard covers all 50 states in the Union, plus a dedicated portal for Washington, D.C.</p>
+
+                <h3>Is the map mobile-friendly?</h3>
+                <p>Absolutely. We have optimized the interactive US map using responsive design, making it easy to click and navigate state portals on smartphones and tablets.</p>
+
+                <h3>Can I use this map for educational purposes?</h3>
+                <p>Yes, our tool is a free resource designed for classrooms, geography study, and professional research. We encourage educators to use the interactive US map as a visual aid for American geography lessons.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <div id="tooltip" class="tooltip">State Name</div>
+    <script src="./src/main.js?v=1.0.2"></script>
+</body>
+
+</html>
+
+
+

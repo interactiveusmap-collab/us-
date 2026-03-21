@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Regions: Northeast, Midwest, South, and West | Interactive USA Map</title>
+    <meta name="description" content="Explore the diverse regions of the United States. Detailed breakdowns of the Northeast, Midwest, South, and West regions with state chips and maps.">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css?v=1.0.2">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand" data-link>
+                <img src="./favicon.svg" alt="USA Logo" class="nav-logo">
+                <span>Interactive USA Map</span>
+            </a>
+            
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-link" data-link>Home</a>
+                <div class="nav-item has-dropdown">
+                    <button class="nav-link dropdown-toggle" id="states-toggle">States <span class="arrow">▾</span></button>
+                    <div class="dropdown-menu" id="states-dropdown">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                <a href="us_regions.html" class="nav-link" data-link>Regions</a>
+                <a href="about.html" class="nav-link" data-link>About</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <div id="app-content">
+        <main class="animate-fade">
+            <header class="hero" style="padding-bottom: 40px;">
+                <div class="hero-content regions-hero">
+                    <div class="hero-text">
+                        <h1>United States Regions</h1>
+                        <p class="subtitle">Discover the unique character of America's major areas</p>
+                    </div>
+                    <img src="Regions/Regions.jpg" alt="Map showing all US Regions" class="hero-regions-map">
+                </div>
+            </header>
+        
+            <div class="regions-container">
+                <!-- NORTHEAST -->
+                <section class="bento-card region-card" id="northeast-section">
+                    <div class="region-visual">
+                        <div class="region-map-container">
+                            <img src="Regions/Northeast.jpg" alt="Map of the Northeast Region" class="region-map">
+                        </div>
+                        <a href="https://payhip.com/b/pUPai" target="_blank" rel="noopener">
+                            <button class="buy-map-btn">Buy This Map</button>
+                        </a>
+                    </div>
+                    <div class="region-content">
+                        <div class="card-title" style="border: none; padding: 0; margin: 0;">
+                            <div class="region-icon">🏙️</div>
+                            <h2 class="color-northeast">Northeast</h2>
+                        </div>
+                        <p style="font-size: 1.1rem; line-height: 1.8;">The Northeast is the nation's most densely populated and economically diverse region. Known for its historic significance, global urban centers like New York City and Boston, and breathtaking autumnal landscapes, it serves as the cultural and financial heart of the country.</p>
+                        <div class="state-list">
+                            <a href="states/connecticut.html" class="state-chip" data-link>Connecticut</a>
+                            <a href="states/maine.html" class="state-chip" data-link>Maine</a>
+                            <a href="states/massachusetts.html" class="state-chip" data-link>Massachusetts</a>
+                            <a href="states/newhampshire.html" class="state-chip" data-link>New Hampshire</a>
+                            <a href="states/newjersey.html" class="state-chip" data-link>New Jersey</a>
+                            <a href="states/newyork.html" class="state-chip" data-link>New York</a>
+                            <a href="states/pennsylvania.html" class="state-chip" data-link>Pennsylvania</a>
+                            <a href="states/rhodeisland.html" class="state-chip" data-link>Rhode Island</a>
+                            <a href="states/vermont.html" class="state-chip" data-link>Vermont</a>
+                        </div>
+                    </div>
+                </section>
+        
+                <!-- MIDWEST -->
+                <section class="bento-card region-card" id="midwest-section">
+                    <div class="region-visual">
+                        <div class="region-map-container">
+                            <img src="Regions/Midwest.jpg" alt="Map of the Midwest Region" class="region-map">
+                        </div>
+                        <a href="https://payhip.com/b/pUPai" target="_blank" rel="noopener">
+                            <button class="buy-map-btn">Buy This Map</button>
+                        </a>
+                    </div>
+                    <div class="region-content">
+                        <div class="card-title" style="border: none; padding: 0; margin: 0;">
+                            <div class="region-icon">🌾</div>
+                            <h2 class="color-midwest">Midwest</h2>
+                        </div>
+                        <p style="font-size: 1.1rem; line-height: 1.8;">Often called the "Breadbasket of America," the Midwest is characterized by its vast fertile plains, the iconic Great Lakes, and a reputation for friendly, hardworking communities. It is a critical hub for manufacturing, agriculture, and innovation.</p>
+                        <div class="state-list">
+                            <a href="states/illinois.html" class="state-chip" data-link>Illinois</a>
+                            <a href="states/indiana.html" class="state-chip" data-link>Indiana</a>
+                            <a href="states/iowa.html" class="state-chip" data-link>Iowa</a>
+                            <a href="states/kansas.html" class="state-chip" data-link>Kansas</a>
+                            <a href="states/michigan.html" class="state-chip" data-link>Michigan</a>
+                            <a href="states/minnesota.html" class="state-chip" data-link>Minnesota</a>
+                            <a href="states/missouri.html" class="state-chip" data-link>Missouri</a>
+                            <a href="states/nebraska.html" class="state-chip" data-link>Nebraska</a>
+                            <a href="states/northdakota.html" class="state-chip" data-link>North Dakota</a>
+                            <a href="states/ohio.html" class="state-chip" data-link>Ohio</a>
+                            <a href="states/southdakota.html" class="state-chip" data-link>South Dakota</a>
+                            <a href="states/wisconsin.html" class="state-chip" data-link>Wisconsin</a>
+                        </div>
+                    </div>
+                </section>
+        
+                <!-- SOUTH -->
+                <section class="bento-card region-card" id="south-section">
+                    <div class="region-visual">
+                        <div class="region-map-container">
+                            <img src="Regions/South.jpg" alt="Map of the South Region" class="region-map">
+                        </div>
+                        <a href="https://payhip.com/b/pUPai" target="_blank" rel="noopener">
+                            <button class="buy-map-btn">Buy This Map</button>
+                        </a>
+                    </div>
+                    <div class="region-content">
+                        <div class="card-title" style="border: none; padding: 0; margin: 0;">
+                            <div class="region-icon">☀️</div>
+                            <h2 class="color-south">South</h2>
+                        </div>
+                        <p style="font-size: 1.1rem; line-height: 1.8;">The South is famous for its warm hospitality, rich musical heritage, and world-renowned culinary traditions. From its sun-drenched coastlines to its rapid economic growth hubs, the region offers a unique blend of tradition and modernity.</p>
+                        <div class="state-list">
+                            <a href="states/alabama.html" class="state-chip" data-link>Alabama</a>
+                            <a href="states/arkansas.html" class="state-chip" data-link>Arkansas</a>
+                            <a href="states/delaware.html" class="state-chip" data-link>Delaware</a>
+                            <a href="states/florida.html" class="state-chip" data-link>Florida</a>
+                            <a href="states/georgia.html" class="state-chip" data-link>Georgia</a>
+                            <a href="states/kentucky.html" class="state-chip" data-link>Kentucky</a>
+                            <a href="states/louisiana.html" class="state-chip" data-link>Louisiana</a>
+                            <a href="states/maryland.html" class="state-chip" data-link>Maryland</a>
+                            <a href="states/mississippi.html" class="state-chip" data-link>Mississippi</a>
+                            <a href="states/northcarolina.html" class="state-chip" data-link>North Carolina</a>
+                            <a href="states/oklahoma.html" class="state-chip" data-link>Oklahoma</a>
+                            <a href="states/southcarolina.html" class="state-chip" data-link>South Carolina</a>
+                            <a href="states/tennessee.html" class="state-chip" data-link>Tennessee</a>
+                            <a href="states/texas.html" class="state-chip" data-link>Texas</a>
+                            <a href="states/virginia.html" class="state-chip" data-link>Virginia</a>
+                            <a href="states/westvirginia.html" class="state-chip" data-link>West Virginia</a>
+                            <a href="states/districtofcolumbia.html" class="state-chip" data-link>D.C.</a>
+                        </div>
+                    </div>
+                </section>
+        
+                <!-- WEST -->
+                <section class="bento-card region-card" id="west-section">
+                    <div class="region-visual">
+                        <div class="region-map-container">
+                            <img src="Regions/Westlowres.jpg" alt="Map of the West Region (Low Res)" class="region-map">
+                        </div>
+                        <a href="https://payhip.com/b/pUPai" target="_blank" rel="noopener">
+                            <button class="buy-map-btn">Buy This Map</button>
+                        </a>
+                    </div>
+                    <div class="region-content">
+                        <div class="card-title" style="border: none; padding: 0; margin: 0;">
+                            <div class="region-icon">🏔️</div>
+                            <h2 class="color-west">West</h2>
+                        </div>
+                        <p style="font-size: 1.1rem; line-height: 1.8;">The West is a land of dramatic geographic contrasts, featuring the rugged Rocky Mountains, the expansive Pacific coastline, high deserts, and global technology hubs. It represents the spirit of exploration and the frontier of digital innovation.</p>
+                        <div class="state-list">
+                            <a href="states/alaska.html" class="state-chip" data-link>Alaska</a>
+                            <a href="states/arizona.html" class="state-chip" data-link>Arizona</a>
+                            <a href="states/california.html" class="state-chip" data-link>California</a>
+                            <a href="states/colorado.html" class="state-chip" data-link>Colorado</a>
+                            <a href="states/hawaii.html" class="state-chip" data-link>Hawaii</a>
+                            <a href="states/idaho.html" class="state-chip" data-link>Idaho</a>
+                            <a href="states/montana.html" class="state-chip" data-link>Montana</a>
+                            <a href="states/nevada.html" class="state-chip" data-link>Nevada</a>
+                            <a href="states/newmexico.html" class="state-chip" data-link>New Mexico</a>
+                            <a href="states/oregon.html" class="state-chip" data-link>Oregon</a>
+                            <a href="states/utah.html" class="state-chip" data-link>Utah</a>
+                            <a href="states/washington.html" class="state-chip" data-link>Washington</a>
+                            <a href="states/wyoming.html" class="state-chip" data-link>Wyoming</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <footer class="site-footer" id="site-footer"></footer>
+
+    <div id="tooltip" class="tooltip">State Name</div>
+
+    <script src="./src/main.js?v=1.0.2"></script>
+</body>
+</html>
+

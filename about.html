@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Interactive USA Map</title>
+    <meta name="description" content="Learn about our mission to make US geography interactive and accessible for everyone. High-performance educational tools for all 50 states.">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css?v=1.0.2">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand" data-link>
+                <img src="./favicon.svg" alt="USA Logo" class="nav-logo">
+                <span>Interactive USA Map</span>
+            </a>
+            
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-link" data-link>Home</a>
+                <div class="nav-item has-dropdown">
+                    <button class="nav-link dropdown-toggle" id="states-toggle">States <span class="arrow">▾</span></button>
+                    <div class="dropdown-menu" id="states-dropdown">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                <a href="us_regions.html" class="nav-link" data-link>Regions</a>
+                <a href="about.html" class="nav-link" data-link>About</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <div id="app-content">
+        <header class="hero" style="padding-bottom: 60px;">
+            <div class="hero-content" style="max-width: 900px; display: block; text-align: center;">
+                <h1 class="page-anim-enter">About Us</h1>
+                <p class="subtitle page-anim-enter">Our mission and the story behind the map</p>
+            </div>
+        </header>
+
+        <main class="page-container">
+        
+            <div class="about-content">
+                <section class="mission-box">
+                    <h2>Our Mission</h2>
+                    <p style="font-size: 1.15rem; line-height: 1.8; opacity: 0.95;">
+                        The Interactive USA Map was created with a simple goal: to provide students, researchers, and curious
+                        minds with a premium, real-time dashboard for every corner of the United States. We believe that
+                        geographic data should be as beautiful as it is informative.
+                    </p>
+                </section>
+        
+                <div class="feature-grid">
+                    <div class="bento-card">
+                        <div class="card-title">Real-Time Data</div>
+                        <p>We integrate live weather, time, and population metrics to ensure you always have the most current
+                            view of every state.</p>
+                    </div>
+                    <div class="bento-card">
+                        <div class="card-title">Educational Focus</div>
+                        <p>Designed for educators and students, our dashboards highlight landmarks, symbols, and historical
+                            facts in an easy-to-digest format.</p>
+                    </div>
+                </div>
+        
+                <section id="support" class="bento-card" style="margin-bottom: 25px; text-align: center;">
+                    <div class="card-title" style="justify-content: center;">Support Our Work</div>
+                    <p style="margin-bottom: 25px;">Maintaining this platform requires resources for hosting, data APIs, and constant updates. If
+                        you find this tool helpful, consider supporting our development.</p>
+                    
+                    <a href='https://ko-fi.com/L3L81UBHU2' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofistatic/static/main/buttons/support_me_on_kofi_blue.png' border='0' alt='Support me on Ko-fi' /></a>
+                </section>
+        
+                <div class="contact-grid">
+                    <section class="bento-card">
+                        <div class="card-title">Send us a Message</div>
+                        <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent! Thank you for your feedback.'); this.reset();">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" placeholder="john@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" placeholder="General Inquiry" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Your Message</label>
+                                <textarea id="message" rows="5" placeholder="Share your thoughts, suggestions or bug reports here..." required></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn shadow-sm">Send Message</button>
+                        </form>
+                    </section>
+        
+                    <section class="bento-card info-card" style="margin-bottom: 60px;">
+                        <div class="card-title" style="justify-content: center; border: none;">Direct Contact</div>
+                        <p>For research collaborations or high-definition map acquisition inquiries, please contact us directly at:</p>
+                        <a href="mailto:info@interactiveusmap.info" class="email">info@interactiveusmap.info</a>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+    <footer class="site-footer" id="site-footer"></footer>
+
+    <div id="tooltip" class="tooltip">State Name</div>
+
+    <script src="./src/main.js?v=1.0.2"></script>
+
+    <script src="./src/main.js"></script>
+</body>
+</html>
+

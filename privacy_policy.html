@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <meta charset="UTF-8">
+    <title>Privacy Policy | Interactive USA Map</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Privacy Policy for Interactive USA Map. Learn how we handle your data and our use of third-party services like Google AdSense and Microsoft Clarity.">
+    <link rel="canonical" href="https://interactiveusmap.info/privacy_policy.html">
+    <link rel="stylesheet" href="./src/style.css?v=1.0.2">
+</head>
+<body>
+    <nav class="top-nav" id="top-nav">
+        <div class="nav-content">
+            <a href="index.html" class="nav-logo" data-link>
+                <span>Interactive USA Map</span>
+            </a>
+            
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-link" data-link>Home</a>
+                <div class="nav-item has-dropdown">
+                    <button class="nav-link dropdown-toggle" id="states-toggle">States <span class="arrow">▾</span></button>
+                    <div class="dropdown-menu" id="states-dropdown">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                <a href="us_regions.html" class="nav-link" data-link>Regions</a>
+                <a href="about.html" class="nav-link" data-link>About</a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="app-content">
+        <header class="hero" style="padding-bottom: 60px;">
+            <div class="hero-content" style="max-width: 900px; display: block; text-align: center;">
+                <h1 class="page-anim-enter">Privacy Policy</h1>
+                <p class="subtitle page-anim-enter">How we protect your information</p>
+            </div>
+        </header>
+
+        <main class="page-container">
+
+            <div class="last-updated" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 40px; text-align: left;">Last Updated: March 21, 2026</div>
+
+            <div class="policy-grid" style="display: flex; flex-direction: column; gap: 24px;">
+                <section class="bento-card">
+                    <div class="card-title">1. Information Collection</div>
+                    <p style="margin-bottom: 15px;">Interactive USA Map respects your privacy. We do not require account registration, and we do not collect personal identifiable information (PII) such as your name, address, or phone number directly.</p>
+                    <p>However, like most websites, we collect non-identifying information that web browsers and servers typically make available, such as the browser type, language preference, and the date and time of each visitor request.</p>
+                </section>
+
+                <section class="bento-card">
+                    <div class="card-title">2. Cookies and Third-Party Services</div>
+                    <p style="margin-bottom: 25px;">Our website uses "cookies" to enhance your experience. A cookie is a string of information that a website stores on a visitor's computer, and that the visitor’s browser provides to the website each time the visitor returns.</p>
+                    
+                    <h3 style="color: var(--primary); margin: 25px 0 10px; font-size: 1.2rem; font-weight: 700;">Google AdSense</h3>
+                    <p style="margin-bottom: 25px;">We use Google AdSense to serve advertisements. Google’s use of advertising cookies enables it and its partners to serve ads to our users based on their visit to our site and/or other sites on the Internet. Users may opt out of personalized advertising by visiting Google's Ad Settings.</p>
+
+                    <h3 style="color: var(--primary); margin: 25px 0 10px; font-size: 1.2rem; font-weight: 700;">Microsoft Clarity</h3>
+                    <p>We use Microsoft Clarity to understand how you interact with our website through behavioral metrics, heatmaps, and session replay to improve our service. Usage data is captured using first and third-party cookies and other tracking technologies.</p>
+                </section>
+
+                <section class="bento-card">
+                    <div class="card-title">3. Use of Information</div>
+                    <p>The information we collect is used solely for the purpose of maintaining and improving our website performance, analyzing traffic trends, and providing a better user experience for our visitors.</p>
+                </section>
+
+                <section class="bento-card" style="margin-bottom: 60px;">
+                    <div class="card-title">4. Contact Us</div>
+                    <p style="margin-bottom: 15px;">If you have any questions about this Privacy Policy, please contact us at:</p>
+                    <p><strong>Email:</strong> <a href="mailto:info@interactiveusmap.info" style="color: var(--accent); font-weight: 600; text-decoration: none;">info@interactiveusmap.info</a></p>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <div id="tooltip" class="tooltip">State Name</div>
+    <script src="./src/main.js?v=1.0.2"></script>
+</body>
+</html>
