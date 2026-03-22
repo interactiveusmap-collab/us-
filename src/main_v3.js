@@ -98,7 +98,11 @@ function ensureAppShell() {
 }
 
 function initNavbar() {
-    if (document.querySelector('.top-nav')) return;
+    const existingNav = document.querySelector('.top-nav');
+    if (existingNav) {
+        existingNav.setAttribute('data-ready', 'true');
+        return;
+    }
     
     const isStates = window.location.pathname.includes('/states/');
     const root = isStates ? '../' : './';
@@ -131,6 +135,8 @@ function initNavbar() {
             </div>
         </div>
     `;
+    
+    nav.setAttribute('data-ready', 'true');
     document.body.prepend(nav);
 }
 
@@ -158,7 +164,7 @@ function updateActiveLink() {
     const currentPath = window.location.pathname.split('/').pop() || 'index.html';
     document.querySelectorAll('.nav-link').forEach(link => {
         const hrefRaw = link.getAttribute('href');
-        if (!hrefRaw) return;
+        if (!hrefRaw) return; // Prevent crashing on dropdown button
         const href = hrefRaw.split('/').pop();
         link.classList.toggle('active', href === currentPath);
     });
