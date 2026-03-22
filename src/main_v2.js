@@ -53,17 +53,85 @@ const stateData = {
     "US-DC": { name: "Washington D.C.", url: "districtofcolumbia.html" }
 };
 
-const appContent = document.getElementById('app-content');
+let appContent;
 const tooltip = document.getElementById('tooltip');
-const statesDropdown = document.getElementById('states-dropdown');
-const siteFooter = document.getElementById('site-footer');
 
 function initApp() {
+    ensureAppShell();
+    initNavbar();
     initFooter();
     initDropdown();
     updateActiveLink();
     setupMobileToggle();
     initMapInteractions();
+    initPageLogic();
+}
+
+/**
+ * ROBUSTO: Ensures the page has the SPA shell structures.
+ */
+function ensureAppShell() {
+    appContent = document.getElementById('app-content');
+    
+    // If loading a "raw" state page directly, wrap the content into the SPA shell
+    if (!appContent) {
+        appContent = document.createElement('div');
+        appContent.id = 'app-content';
+        
+        // Move all current body children (except scripts/nav) into appContent
+        const children = Array.from(document.body.childNodes);
+        children.forEach(child => {
+            if (child.tagName !== 'SCRIPT' && child.tagName !== 'NAV' && !child.classList?.contains('top-nav')) {
+                appContent.appendChild(child);
+            }
+        });
+        document.body.appendChild(appContent);
+    }
+
+    let footer = document.getElementById('site-footer');
+    if (!footer) {
+        footer = document.createElement('footer');
+        footer.id = 'site-footer';
+        footer.className = 'site-footer';
+        document.body.appendChild(footer);
+    }
+}
+
+function initNavbar() {
+    if (document.querySelector('.top-nav')) return;
+    
+    const isStates = window.location.pathname.includes('/states/');
+    const root = isStates ? '../' : './';
+
+    const nav = document.createElement('nav');
+    nav.className = 'top-nav';
+    nav.innerHTML = `
+        <div class="nav-container">
+            <a href="${root}index.html" class="nav-brand" data-link>
+                <img src="${root}favicon.svg" alt="USA Logo" class="nav-logo">
+                <span>Interactive USA Map</span>
+            </a>
+            
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="${root}index.html" class="nav-link" data-link>Home</a>
+                <div class="nav-item has-dropdown">
+                    <button class="nav-link dropdown-toggle" id="states-toggle">States <span class="arrow">▾</span></button>
+                    <div class="dropdown-menu" id="states-dropdown">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                <a href="${root}us_regions.html" class="nav-link" data-link>Regions</a>
+                <a href="${root}about.html" class="nav-link" data-link>About</a>
+            </div>
+        </div>
+    `;
+    document.body.prepend(nav);
 }
 
 function setupMobileToggle() {
@@ -75,8 +143,6 @@ function setupMobileToggle() {
             toggle.classList.toggle('active');
         };
     }
-
-    // Toggle dropdown on mobile click
     const statesToggle = document.getElementById('states-toggle');
     if (statesToggle) {
         statesToggle.onclick = (e) => {
@@ -88,18 +154,18 @@ function setupMobileToggle() {
     }
 }
 
-
-
 function updateActiveLink() {
-    const currentHref = window.location.pathname.split('/').pop() || 'index.html';
+    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
     document.querySelectorAll('.nav-link').forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === currentHref);
+        const href = link.getAttribute('href').split('/').pop();
+        link.classList.toggle('active', href === currentPath);
     });
 }
 
 function initFooter() {
-    if (!siteFooter) return;
-    siteFooter.innerHTML = `
+    const footer = document.getElementById('site-footer');
+    if (!footer) return;
+    footer.innerHTML = `
         <div class="footer-grid">
             <div class="footer-column">
                 <h4>Northeast</h4>
@@ -180,6 +246,7 @@ function initFooter() {
 }
 
 function initDropdown() {
+    const statesDropdown = document.getElementById('states-dropdown');
     if (!statesDropdown) return;
     statesDropdown.innerHTML = '';
     Object.keys(stateData).sort((a,b) => stateData[a].name.localeCompare(stateData[b].name)).forEach(id => {
@@ -187,7 +254,6 @@ function initDropdown() {
         const a = document.createElement('a');
         let href = 'states/' + item.url;
         if (window.location.pathname.includes('/states/')) href = item.url;
-        
         a.href = href;
         a.className = 'dropdown-item';
         a.setAttribute('data-link', '');
@@ -196,39 +262,50 @@ function initDropdown() {
     });
 }
 
-async function route(url) {
-    if (!appContent) return;
-    if (tooltip) tooltip.style.opacity = 0; // Prevent ghost tooltips
+function assignDataLinks() {
+    document.querySelectorAll('.tag-state, .footer-state-link').forEach(link => {
+        if (!link.hasAttribute('data-link')) {
+            link.setAttribute('data-link', '');
+        }
+    });
+}
 
-    
-    let logicalPath = url.split('/').pop() || 'index.html';
-    const inSubfolder = window.location.pathname.includes('/states/');
-    let fetchPath = logicalPath;
-    
-    if (url.includes('states/') || (inSubfolder && logicalPath.endsWith('.html') && logicalPath !== 'index.html' && logicalPath !== 'about.html' && logicalPath !== 'contact.html' && logicalPath !== 'privacy_policy.html' && logicalPath !== 'us_regions.html')) {
-        fetchPath = (inSubfolder ? './' : 'states/') + logicalPath;
-    } else {
-        fetchPath = (inSubfolder ? '../' : './') + logicalPath;
+async function route(isInitial = false) {
+    if (isInitial) {
+        assignDataLinks();
+        return; // Initial DOM is already rendered, completely skip fetch
     }
 
+    if (!appContent) return;
+    if (tooltip) tooltip.style.opacity = 0;
+
+    // Use current URL in address bar to figure out what to fetch
+    // This perfectly bypasses all relative path logic
+    let targetUrl = window.location.href; 
+    
     try {
-        const response = await fetch(fetchPath);
-        if (!response.ok) throw new Error(`Failed to load ${fetchPath}`);
+        const response = await fetch(targetUrl);
+        if (!response.ok) throw new Error(`Status: ${response.status}`);
         const html = await response.text();
         
         const parser = new DOMParser();
         const doc = parser.parseFromString(html, 'text/html');
         
+        // Strip out shell tags
         const wrapper = document.createElement('div');
         wrapper.innerHTML = doc.body.innerHTML;
         wrapper.querySelectorAll('script, nav, .top-nav, footer, .site-footer').forEach(el => el.remove());
         
         const newMain = doc.querySelector('main') || wrapper;
         
+        // Run state data
         const configScript = doc.querySelector('#state-data');
         if (configScript) eval(configScript.textContent); 
-        else if (logicalPath === 'index.html') window.stateConfig = { timezone: "America/New_York", weatherQuery: "Washington,DC,US" };
+        else if (window.location.pathname.endsWith('index.html') || window.location.pathname === '/') {
+            window.stateConfig = { timezone: "America/New_York", weatherQuery: "Washington,DC,US" };
+        }
 
+        // Apply HTML
         appContent.classList.remove('page-anim-enter');
         void appContent.offsetWidth; 
         appContent.innerHTML = newMain.innerHTML;
@@ -237,27 +314,18 @@ async function route(url) {
         initPageLogic();
         initMapInteractions();
         updateActiveLink();
+        assignDataLinks();
         window.scrollTo(0,0);
         
-        const toggle = document.getElementById('mobile-toggle');
         const nav = document.getElementById('nav-links');
         if (nav) nav.classList.remove('active');
+        const toggle = document.getElementById('mobile-toggle');
         if (toggle) toggle.classList.remove('active');
 
-
-
-        // Fix neighbor links
-        document.querySelectorAll('.tag-state').forEach(link => {
-            if (!link.hasAttribute('data-link')) {
-                link.setAttribute('data-link', '');
-                let h = link.getAttribute('href');
-                if (!h.includes('states/')) link.setAttribute('href', 'states/' + h);
-            }
-        });
-
     } catch (e) {
-        console.error(e);
-        appContent.innerHTML = `<div class="hero"><div class="hero-content"><h1>Error</h1><p>Failed to load page.</p><a href="index.html" data-link>Back Home</a></div></div>`;
+        console.error('SPA Route Error:', e);
+        const isStates = window.location.pathname.includes('/states/');
+        appContent.innerHTML = `<div class="hero"><div class="hero-content"><h1>Page Error</h1><p>We couldn't load the dynamic content for: <b>${window.location.pathname}</b></p><a href="${isStates ? '../' : './'}index.html" class="nav-brand" style="justify-self:center; margin-top:20px;">Return Home</a></div></div>`;
     }
 }
 
@@ -301,44 +369,65 @@ function initMapInteractions() {
 
     const isStateFolder = window.location.pathname.includes('/states/');
     const pathPrefix = isStateFolder ? '../' : './';
-
-    fetch(pathPrefix + 'svg map/map_svg_optimized_v4.svg')
+    
+    fetch(pathPrefix + 'svg map/map_svg_optimized_v4.svg?v=2')
         .then(r => r.text())
         .then(svgText => {
             container.innerHTML = svgText;
-            const states = container.querySelectorAll('path, polygon');
-            
-            states.forEach(state => {
+            const svg = container.querySelector('svg');
+            if (!svg) return;
+
+            const handleEnter = (e) => {
+                const state = e.target.closest('path, polygon');
+                if (!state) return;
+
                 const item = stateData[state.id];
                 const fullName = item ? item.name : state.id.replace('US-', '').replace(/-/g, ' ');
 
-                state.addEventListener('mouseenter', () => {
+                if (tooltip) {
                     tooltip.textContent = fullName;
-
                     tooltip.style.opacity = 1;
-                    gsap.to(state, { fill: '#0ea5e9', transform: 'translateY(-2px) scale(1.02)', duration: 0.2 });
-                });
-                
-                state.addEventListener('mousemove', (e) => {
+                }
+
+                if (state.nextSibling) {
+                    state.parentNode.appendChild(state);
+                }
+
+                gsap.to(state, { fill: '#0ea5e9', stroke: '#ffffff', strokeWidth: 1.5, duration: 0.2, overwrite: true });
+            };
+
+            const handleMove = (e) => {
+                if (tooltip) {
                     tooltip.style.left = (e.clientX + 15) + 'px';
                     tooltip.style.top = (e.clientY + 15) + 'px';
-                });
+                }
+            };
+
+            const handleLeave = (e) => {
+                const state = e.target.closest('path, polygon');
+                if (!state) return;
+                if (tooltip) tooltip.style.opacity = 0;
+                gsap.to(state, { fill: '', stroke: '#64748b', strokeWidth: 0.5, duration: 0.2, overwrite: true });
+            };
+
+            const handleClick = (e) => {
+                const state = e.target.closest('path, polygon');
+                const item = state && stateData[state.id];
+                if (!item) return;
+
+                if (tooltip) tooltip.style.opacity = 0;
                 
-                state.addEventListener('mouseleave', () => {
-                    tooltip.style.opacity = 0;
-                    gsap.to(state, { fill: '', transform: 'translateY(0) scale(1)', duration: 0.2 });
-                });
+                const isStateFolder = window.location.pathname.includes('/states/');
+                const targetUrl = (isStateFolder ? '' : 'states/') + item.url;
+                
+                window.history.pushState(null, '', targetUrl);
+                route();
+            };
 
-                state.addEventListener('click', () => {
-                    if (!item) return;
-                    tooltip.style.opacity = 0; // Instant hide on click
-                    const targetUrl = 'states/' + item.url;
-
-                    let displayUrl = (window.location.pathname.includes('/states/')) ? item.url : targetUrl;
-                    history.pushState(null, '', displayUrl);
-                    route(displayUrl);
-                });
-            });
+            svg.addEventListener('mouseover', handleEnter);
+            svg.addEventListener('mousemove', handleMove);
+            svg.addEventListener('mouseout', handleLeave);
+            svg.addEventListener('click', handleClick);
         })
         .catch(err => console.error('Error loading map:', err));
 }
@@ -347,13 +436,19 @@ document.body.addEventListener('click', e => {
     const link = e.target.closest('[data-link]');
     if (link) {
         e.preventDefault();
-        let href = link.getAttribute('href');
-        if (href.startsWith('./')) href = href.substring(2);
-        window.history.pushState(null, null, '/' + href);
-        route('/' + href);
+        const href = link.getAttribute('href');
+        
+        // Ask browser to resolve href naturally and add to history window
+        window.history.pushState(null, null, href);
+        route();
     }
 });
 
-window.onpopstate = () => route(window.location.pathname);
-initApp();
-route(window.location.pathname);
+window.onpopstate = () => route();
+
+document.addEventListener('DOMContentLoaded', () => {
+    initApp();
+    route(true);
+});
+
+console.log('VITE CACHE BUSTER TRIPPED: Ultra Robust Version Loaded!');

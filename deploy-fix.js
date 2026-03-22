@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const version = '1.0.2';
-const rootDir = 'c:/Users/jeffr/Desktop/Codes/Run/US States/Optimized';
+const version = '1.0.3'; // Increment version for the hover fix
+const rootDir = 'c:/Users/jeffr/Desktop/Codes/Run/US States/us-map';
 
 function processFile(filePath) {
     let content = fs.readFileSync(filePath, 'utf8');
@@ -33,4 +33,4 @@ function walkDir(dir) {
 }
 
 walkDir(rootDir);
-console.log('Final deployment sync complete (v1.0.2 applied to all pages).');
+console.log('Final deployment sync complete (v1.0.3 applied to all pages in us-map).');
